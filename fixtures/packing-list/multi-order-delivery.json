@@ -153,7 +153,8 @@
                     {
                       "uid_location": "FcG11vXvhkl3lPxLpegb",
                       "name": "Unknown Location - Safety Vest (ANSI II)",
-                      "quantity": 50
+                      "quantity": 50,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -188,7 +189,8 @@
                     {
                       "uid_location": "dWuuIbE1nkBeGVTXtkeM",
                       "name": "Unknown Location - Duffel Bag for Safety Vests",
-                      "quantity": 1
+                      "quantity": 1,
+                      "path_source_item": null
                     }
                   ]
                 }
