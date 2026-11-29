@@ -194,7 +194,8 @@
                     {
                       "uid_location": "qps7yoTbCZdUehZLNNmU",
                       "name": "TBD Storage Location",
-                      "quantity": 1
+                      "quantity": 1,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -229,7 +230,8 @@
                     {
                       "uid_location": "qps7yoTbCZdUehZLNNmU",
                       "name": "TBD Storage Location",
-                      "quantity": 1
+                      "quantity": 1,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -264,7 +266,8 @@
                     {
                       "uid_location": "qps7yoTbCZdUehZLNNmU",
                       "name": "TBD Storage Location",
-                      "quantity": 1
+                      "quantity": 1,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -299,7 +302,8 @@
                     {
                       "uid_location": "qps7yoTbCZdUehZLNNmU",
                       "name": "TBD Storage Location",
-                      "quantity": 1
+                      "quantity": 1,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -334,7 +338,8 @@
                     {
                       "uid_location": "SqWA0BIibsME8l3djf45",
                       "name": "Unknown Location - 7' Upright",
-                      "quantity": 3
+                      "quantity": 3,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -453,7 +458,8 @@
                     {
                       "uid_location": "qps7yoTbCZdUehZLNNmU",
                       "name": "TBD Storage Location",
-                      "quantity": 4
+                      "quantity": 4,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -488,7 +494,8 @@
                     {
                       "uid_location": "wgloEwVWGd0QsJ5kqQqg",
                       "name": "Unknown Location - 4' Folding Table (Adjustable Height)",
-                      "quantity": 4
+                      "quantity": 4,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -523,7 +530,8 @@
                     {
                       "uid_location": "Kk9Td8xy62aDPjmVvLrG",
                       "name": "Unknown Location - Tall Director Chair",
-                      "quantity": 2
+                      "quantity": 2,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -558,7 +566,8 @@
                     {
                       "uid_location": "6SQF4pRBGYQa58ZM1c9K",
                       "name": "Unknown Location - Short Director Chair",
-                      "quantity": 2
+                      "quantity": 2,
+                      "path_source_item": null
                     }
                   ]
                 }
@@ -593,7 +602,8 @@
                     {
                       "uid_location": "nTAEjCAE2bqyE2dBiK3R",
                       "name": "Unknown Location - 3 ' x 5' Floor Mat",
-                      "quantity": 2
+                      "quantity": 2,
+                      "path_source_item": null
                     }
                   ]
                 }
