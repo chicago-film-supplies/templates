@@ -198,6 +198,16 @@ jobs:
               else
                 echo "HTTP $code: $body"
                 verdict="renderer-unavailable"
+                # A 4xx is PERMANENT for this run — except 408/429, which are
+                # load — so stop on attempt 1 instead of burning the 20+40+60+80s
+                # backoff. The common one is 422 RENDERER_REJECTED: Gotenberg
+                # itself refused the API's request form (the 8→9 `fullPage` 400
+                # class, api-cloudrun#1558), which no retry can clear. 401/403
+                # are permanent too: the ID token is minted once per job.
+                case "$code" in
+                  408|429) ;;
+                  4??) verdict="request-rejected"; break ;;
+                esac
               fi
 
               # Don't sleep after the LAST attempt — there is nothing left to
@@ -258,6 +268,23 @@ jobs:
                   annotate_error "goldens/$BASE_REF/$gp/$fixture.png" "visual-diff › diff" \
                     "$gp / $fixture renders differently from its approved golden (delta $delta). If the change is intended, review the visual diff and approve the renders in the manager; otherwise fix the template."
                 done < <(printf '%s' "$body" | jq -r '.results[] | select(.verdict=="diff") | [.fixture, (.delta|tostring)] | @tsv')
+                fail=1 ;;
+              request-rejected)
+                # The API answered with a permanent 4xx (see the loop). Say which,
+                # and quote the API's own message: for RENDERER_REJECTED it is
+                # Gotenberg's reason, which names the offending form field.
+                err_code=$(printf '%s' "$body" | jq -r '.error.code // empty' 2>/dev/null) || err_code=""
+                err_msg=$(printf '%s' "$body" | jq -r '.error.message // empty' 2>/dev/null) || err_msg=""
+                [ -n "$err_msg" ] || err_msg=$(printf '%s' "$body" | head -c 600)
+                if [ "$err_code" = "RENDERER_REJECTED" ]; then
+                  echo "✗ $gp: Gotenberg REJECTED the API's render request (HTTP $code) — not a visual regression, and a re-run will not clear it."
+                  annotate_error "" "visual-diff › renderer-rejected" \
+                    "$gp: Gotenberg refused the API's request form, so no visual comparison was made. This is an API↔Gotenberg mismatch, not a template problem, and a re-run will not clear it. Reason: $err_msg"
+                else
+                  echo "✗ $gp: the API rejected the visual-diff request (HTTP $code${err_code:+ $err_code}) — a re-run will not clear it."
+                  annotate_error "" "visual-diff › request-rejected" \
+                    "$gp: the visual-diff request was rejected on attempt 1 (HTTP $code${err_code:+, $err_code}), so no visual comparison was made and it was not retried. A re-run will not clear it. The API said: $err_msg"
+                fi
                 fail=1 ;;
               renderer-unavailable|*)
                 echo "✗ $gp: renderer unavailable after retries — NOT a visual regression; retry the job."
