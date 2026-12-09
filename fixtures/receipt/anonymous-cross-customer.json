@@ -36,8 +36,8 @@
       "uid_order": "Rf4kNb9TmXsQ2wZc6Jpv",
       "order_number": 1063,
       "custody": {
-        "from": "out",
-        "to": "returned"
+        "from": "held",
+        "to": "ended"
       },
       "lines": [],
       "reference": ""
@@ -53,8 +53,8 @@
       "uid_order": "Gy7pLd3VnHtB8xMr1Wqk",
       "order_number": 1078,
       "custody": {
-        "from": "out",
-        "to": "returned"
+        "from": "held",
+        "to": "ended"
       },
       "lines": [],
       "reference": ""

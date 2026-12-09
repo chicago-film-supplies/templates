@@ -13,7 +13,7 @@
     {
       "uid": "Z9RfHZD2e8F1JCxaFgH9",
       "number": 988,
-      "status": "reserved",
+      "status": "committed",
       "subject": "Sample...",
       "organization": {
         "uid": "5spRplcKLjcyqfryluqA",
@@ -115,13 +115,17 @@
           "breakdown": {
             "damaged": 0,
             "lost": 0,
-            "out": 163,
-            "prepped": 0,
+            "held": 163,
+            "staged": 0,
             "quoted": 0,
-            "reserved": 8,
-            "returned": 0,
+            "committed": 8,
+            "ended": 0,
             "cleaning": 0,
-            "maintenance": 0
+            "maintenance": 0,
+            "transit_to_holder": 0,
+            "transit_to_owner": 0,
+            "lost_unrecovered": 0,
+            "damaged_settled": 0
           },
           "bookings": [
             {
@@ -129,19 +133,23 @@
               "uid_product": "aosey66Ih8tTaoWKQXmO",
               "name": "6' Folding Table",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 37,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 37,
-                "prepped": 0,
+                "held": 37,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -150,19 +158,23 @@
               "uid_product": "F11YiOJqGIR8nIsGnfl2",
               "name": "Table Cloth (Black)",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 10,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 10,
-                "prepped": 0,
+                "held": 10,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -171,19 +183,23 @@
               "uid_product": "urf6KT60uszcM0etGDMX",
               "name": "Folding Chair",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 105,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 105,
-                "prepped": 0,
+                "held": 105,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -192,19 +208,23 @@
               "uid_product": "tBwBGKOWStjnoL05lT3S",
               "name": "44 Gallon Brute Garbage Can",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 5,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 5,
-                "prepped": 0,
+                "held": 5,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -213,19 +233,23 @@
               "uid_product": "OYvggZa70ccCCbcQ8o1H",
               "name": "55 Gallon Heavy Duty Garbage Bags",
               "type": "sale",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 2,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 2,
-                "prepped": 0,
+                "held": 2,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -234,19 +258,23 @@
               "uid_product": "TknpoaZcsPf39aYCc4OJ",
               "name": "12' Seamless Paper Roll (#57 Thunder Gray / Med Gray)",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 1,
-                "prepped": 0,
+                "held": 1,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -255,19 +283,23 @@
               "uid_product": "NHEuJq8iT5WlVngWIZlI",
               "name": "Seamless Stand Kit (12' x 12')",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 1,
-                "prepped": 0,
+                "held": 1,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -276,19 +308,23 @@
               "uid_product": "RZWp0RITeUIGSE9mIfTb",
               "name": "Driving Sign Kit",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 1,
-                "prepped": 0,
+                "held": 1,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -297,19 +333,23 @@
               "uid_product": "FLbBeO0R62vRs4AWiw2l",
               "name": "Walking Sign Kit",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 1,
-                "prepped": 0,
+                "held": 1,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -318,19 +358,23 @@
               "uid_product": "bRKsHMVgxtVQJ26FCRWH",
               "name": "A Frame Sign (Large)",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 8,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 8,
-                "returned": 0,
+                "committed": 8,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             }
@@ -369,7 +413,8 @@
                 "quantity_ordered": 12,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:aosey66Ih8tTaoWKQXmO:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": [
@@ -397,7 +442,8 @@
                 "quantity_ordered": 10,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:F11YiOJqGIR8nIsGnfl2:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -421,7 +467,8 @@
                 "quantity_ordered": 25,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:urf6KT60uszcM0etGDMX:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": [
@@ -449,7 +496,8 @@
                 "quantity_ordered": 1,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:tBwBGKOWStjnoL05lT3S:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": [
@@ -478,7 +526,8 @@
                 "quantity_ordered": 2,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:OYvggZa70ccCCbcQ8o1H:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -516,7 +565,8 @@
                 "quantity_ordered": 25,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:aosey66Ih8tTaoWKQXmO:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -540,7 +590,8 @@
                 "quantity_ordered": 80,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:urf6KT60uszcM0etGDMX:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -564,7 +615,8 @@
                 "quantity_ordered": 4,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:tBwBGKOWStjnoL05lT3S:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -602,7 +654,8 @@
                 "quantity_ordered": 1,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:TknpoaZcsPf39aYCc4OJ:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -626,7 +679,8 @@
                 "quantity_ordered": 1,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:NHEuJq8iT5WlVngWIZlI:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -664,7 +718,8 @@
                 "quantity_ordered": 1,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:RZWp0RITeUIGSE9mIfTb:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -688,7 +743,8 @@
                 "quantity_ordered": 1,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:FLbBeO0R62vRs4AWiw2l:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -712,7 +768,8 @@
                 "quantity_ordered": 8,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "Z9RfHZD2e8F1JCxaFgH9:bRKsHMVgxtVQJ26FCRWH:661c2f20-e4e5-4c6e-bad3-bf53509cc8b9",
               "owner_path": null
@@ -750,7 +807,8 @@
                 "quantity_ordered": 2,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": null,
               "owner_path": null
@@ -864,13 +922,17 @@
           "breakdown": {
             "damaged": 0,
             "lost": 0,
-            "out": 168,
-            "prepped": 0,
+            "held": 168,
+            "staged": 0,
             "quoted": 0,
-            "reserved": 0,
-            "returned": 0,
+            "committed": 0,
+            "ended": 0,
             "cleaning": 0,
-            "maintenance": 0
+            "maintenance": 0,
+            "transit_to_holder": 0,
+            "transit_to_owner": 0,
+            "lost_unrecovered": 0,
+            "damaged_settled": 0
           },
           "bookings": [
             {
@@ -884,13 +946,17 @@
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 6,
-                "prepped": 0,
+                "held": 6,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -905,13 +971,17 @@
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 48,
-                "prepped": 0,
+                "held": 48,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -920,19 +990,23 @@
               "uid_product": "HM7k3NDHG1GJ2uaykMKC",
               "name": "Tent Canopy Rain Gutter",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 6,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 6,
-                "prepped": 0,
+                "held": 6,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -941,19 +1015,23 @@
               "uid_product": "WaQhdQliUvS0LCx5OUTv",
               "name": "Tent Door (Black)",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 6,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 6,
-                "prepped": 0,
+                "held": 6,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -968,13 +1046,17 @@
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 6,
-                "prepped": 0,
+                "held": 6,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -983,19 +1065,23 @@
               "uid_product": "Wnj0LODXW6zCYRmnJoxQ",
               "name": "20lb Shot Bag",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 48,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 48,
-                "prepped": 0,
+                "held": 48,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -1004,19 +1090,23 @@
               "uid_product": "p2YQ9RZY8djeejSK2i0d",
               "name": "Tent Side (Black)",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 18,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 18,
-                "prepped": 0,
+                "held": 18,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -1031,13 +1121,17 @@
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 6,
-                "prepped": 0,
+                "held": 6,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -1052,13 +1146,17 @@
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 18,
-                "prepped": 0,
+                "held": 18,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -1073,13 +1171,17 @@
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 6,
-                "prepped": 0,
+                "held": 6,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             }
@@ -1118,7 +1220,8 @@
                 "quantity_ordered": 6,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:ZsN1H4wR7vgLQnIf8gzX:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1143,7 +1246,8 @@
                 "quantity_ordered": 24,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:3kzv0sanOljc25psMVkU:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1168,7 +1272,8 @@
                 "quantity_ordered": 3,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:HM7k3NDHG1GJ2uaykMKC:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1193,7 +1298,8 @@
                 "quantity_ordered": 6,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:WaQhdQliUvS0LCx5OUTv:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1218,7 +1324,8 @@
                 "quantity_ordered": 3,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:Ms2nlTfZZMoaR8yZwudF:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1243,7 +1350,8 @@
                 "quantity_ordered": 24,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:Wnj0LODXW6zCYRmnJoxQ:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1268,7 +1376,8 @@
                 "quantity_ordered": 18,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:p2YQ9RZY8djeejSK2i0d:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1292,7 +1401,8 @@
                 "quantity_ordered": 6,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:J7svp77V0tLx6xBaKRBx:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1317,7 +1427,8 @@
                 "quantity_ordered": 18,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:5H3Z7i8guIkuXOaYOVqb:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1342,7 +1453,8 @@
                 "quantity_ordered": 24,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:3kzv0sanOljc25psMVkU:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": [
@@ -1372,7 +1484,8 @@
                 "quantity_ordered": 24,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:Wnj0LODXW6zCYRmnJoxQ:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": [
@@ -1402,7 +1515,8 @@
                 "quantity_ordered": 3,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:Ms2nlTfZZMoaR8yZwudF:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": [
@@ -1432,7 +1546,8 @@
                 "quantity_ordered": 6,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:9jjGlzOiKG6ap3LpAGDA:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": null
@@ -1457,7 +1572,8 @@
                 "quantity_ordered": 3,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "jIAV9v8BostNIsZ7PY8F:HM7k3NDHG1GJ2uaykMKC:27bbc522-7e30-4565-a0de-a9fffa798ba0",
               "owner_path": [
@@ -1500,7 +1616,8 @@
                 "quantity_ordered": 1,
                 "quantity_per_parent": null,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": null,
               "owner_path": null

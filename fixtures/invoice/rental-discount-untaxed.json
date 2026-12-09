@@ -21,7 +21,7 @@
   },
   "subject": "Sample..",
   "reference": null,
-  "organization": {
+  "counterparty": {
     "uid": "cVuEztNV5MWduSJA6pP9",
     "path": [
       {
@@ -205,9 +205,8 @@
         "74e91021-4b4c-4539-b082-4f5430098b4b",
         "J7svp77V0tLx6xBaKRBx"
       ],
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": "wbK9sa4AeIPG50BGtzIe",
-      "xero_id": "3f670cfc-09da-421c-82d7-305ca4512b2c",
       "crms_id": 139,
       "zero_priced": false,
       "quantity_per_parent": null,
@@ -267,9 +266,8 @@
         "J7svp77V0tLx6xBaKRBx",
         "3kzv0sanOljc25psMVkU"
       ],
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": "wbK9sa4AeIPG50BGtzIe",
-      "xero_id": "9e140072-d913-4478-a0a9-616c16f90b05",
       "crms_id": 473,
       "zero_priced": true,
       "quantity_per_parent": null,
@@ -329,9 +327,8 @@
         "J7svp77V0tLx6xBaKRBx",
         "Wnj0LODXW6zCYRmnJoxQ"
       ],
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": "wbK9sa4AeIPG50BGtzIe",
-      "xero_id": "64a79c7c-db51-49ba-a988-a44dfe5b216d",
       "crms_id": 138,
       "zero_priced": true,
       "quantity_per_parent": null,
@@ -351,7 +348,9 @@
     "transaction_fees": [],
     "total_cents": 4800,
     "amount_paid_cents": 4800,
-    "amount_due_cents": 0
+    "amount_due_cents": 0,
+    "amount_credited_cents": 0,
+    "amount_void_cents": 0
   },
   "xero_id": "3dee09b0-2410-4cc2-aa95-ff6cc7cf09dc",
   "pdf_versions": [],

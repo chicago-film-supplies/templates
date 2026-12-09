@@ -20,7 +20,7 @@
   },
   "subject": "Sample text.",
   "reference": null,
-  "organization": {
+  "counterparty": {
     "uid": "ZAgM37O3iBFP08cuxEqL",
     "path": [
       {
@@ -188,9 +188,8 @@
         "32987d7e-06c7-482a-bdf0-37097699b071",
         "Jmv76gorwoLmSOmXwxh5"
       ],
-      "coa_revenue": 4210,
+      "ledger_account": 4210,
       "uid_tracking_category": "5FoOYkx0IG9uiM9KTazl",
-      "xero_id": "12aeb68b-d76d-4c46-9c27-92082c9b1d60",
       "crms_id": 209,
       "zero_priced": null,
       "quantity_per_parent": null,
