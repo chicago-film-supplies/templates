@@ -20,7 +20,7 @@
   },
   "subject": "Sample subject",
   "reference": null,
-  "organization": {
+  "counterparty": {
     "uid": "nTpq3YIY4cth5todd4PV",
     "path": [
       {
@@ -209,12 +209,11 @@
         "ade4ac39-2a53-4ba4-93cb-cffad41a63a0",
         "VQim9zNSP2k4gdhBEdnX"
       ],
-      "coa_revenue": 4200,
+      "ledger_account": 4200,
       "zero_priced": null,
       "uid_tracking_category": null,
       "quantity_per_parent": null,
       "uid_tax_class_override": null,
-      "xero_id": null,
       "crms_id": null,
       "substituted_for": [],
       "out_of_service": [],
@@ -286,12 +285,11 @@
         "VQim9zNSP2k4gdhBEdnX",
         "N8brmUmmSzHs523aJAMd"
       ],
-      "coa_revenue": 4200,
+      "ledger_account": 4200,
       "zero_priced": true,
       "uid_tracking_category": null,
       "quantity_per_parent": null,
       "uid_tax_class_override": null,
-      "xero_id": null,
       "crms_id": null,
       "substituted_for": [],
       "out_of_service": [],

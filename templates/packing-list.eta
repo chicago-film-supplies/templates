@@ -308,10 +308,9 @@ const showDestinationBanners = sections.length > 1;
 // and pushed Qty away from Type; a description line costs nothing on a row
 // that has no units.
 //
-// ⭐ BOTH the `prepped` and the `out` sets, each labelled (owner, 2026-10-08):
+// ⭐ BOTH the `staged` and the `held` sets (Prepped and Out), each labelled (owner, 2026-10-08):
 // a list printed mid-prep must say which units are packed and which have
-// already gone. The other unit buckets (`returned`, `lost`, `damaged`,
-// `cleaning`, `maintenance`) are custody AFTER the movement this paper travels
+// already gone. Every later stage is custody AFTER the movement this paper travels
 // with, and stay off it. Labels come from core’s declaration, the same words
 // the pick sheet prints.
 //
@@ -327,14 +326,14 @@ const showDestinationBanners = sections.length > 1;
 //
 // The sets are joined with ", ", the same separator the ranges inside a set
 // use; the bucket label is what marks where one set ends and the next begins.
-const PACKED_UNIT_BUCKETS = ["prepped", "out"];
+const PACKED_STAGES = ["staged", "held"];
 function unitText(row) {
   if (row.stock_method !== "serialized" || !row.booking) return "";
   const units = row.booking.units;
   const sets = units
-    ? PACKED_UNIT_BUCKETS
+    ? PACKED_STAGES
       .filter(function (key) { return units[key] && units[key].length > 0; })
-      .map(function (key) { return u.BOOKING_BREAKDOWN_LABELS[key] + " " + u.formatUnitRanges(units[key]); })
+      .map(function (key) { return u.OUTBOUND_STAGE_LABELS[key] + " " + u.formatUnitRanges(units[key]); })
     : [];
   return "Units: " + (sets.length > 0 ? sets.join(", ") : "unassigned");
 }

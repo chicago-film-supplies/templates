@@ -2,7 +2,7 @@
   "uid": "zOr5VEC5KVFVqB9XBWGb",
   "number": 943,
   "status": "canceled",
-  "organization": {
+  "counterparty": {
     "uid": "5spRplcKLjcyqfryluqA",
     "path": [
       {
@@ -198,7 +198,7 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 29,
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": "aXj4X9v9j5GDTIbFdVHU",
       "quantity_per_parent": null,
       "uid_tax_class_override": null,
@@ -267,7 +267,7 @@
       "inclusion_type": "default",
       "zero_priced": true,
       "crms_id": 61,
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": "aXj4X9v9j5GDTIbFdVHU",
       "quantity_per_parent": null,
       "uid_tax_class_override": null,
@@ -336,7 +336,7 @@
       "inclusion_type": "default",
       "zero_priced": true,
       "crms_id": 62,
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": "aXj4X9v9j5GDTIbFdVHU",
       "quantity_per_parent": null,
       "uid_tax_class_override": null,
@@ -405,7 +405,7 @@
       "inclusion_type": "default",
       "zero_priced": true,
       "crms_id": 48,
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": "aXj4X9v9j5GDTIbFdVHU",
       "quantity_per_parent": null,
       "uid_tax_class_override": null,
@@ -447,14 +447,18 @@
   ],
   "bookings_breakdown": {
     "quoted": 0,
-    "reserved": 0,
-    "prepped": 0,
-    "out": 0,
-    "returned": 0,
+    "committed": 0,
+    "staged": 0,
+    "held": 0,
+    "ended": 0,
     "lost": 0,
     "damaged": 0,
     "cleaning": 0,
-    "maintenance": 0
+    "maintenance": 0,
+    "transit_to_holder": 0,
+    "transit_to_owner": 0,
+    "lost_unrecovered": 0,
+    "damaged_settled": 0
   },
   "crms_id": 970,
   "crms_status": "Dead",
