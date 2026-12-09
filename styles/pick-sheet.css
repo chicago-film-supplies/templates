@@ -43,7 +43,7 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* ⚠️ **The seven bucket columns get NO width rule here, and the first draft of
+/* ⚠️ **The stage columns get NO width rule here, and the first draft of
    this file had one.** `#items thead th:not(:first-child) { width: auto }` in
    base.css releases every column but the first, and that is what lands column 2
    on `--label-col` at EVERY column count — the shared alignment edge #details,

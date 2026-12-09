@@ -8,7 +8,7 @@
   "subject": "Sample text for subject....................",
   "reference": "PO-51200",
   "version": 3,
-  "organization": {
+  "counterparty": {
     "uid": "KestrelMediaGroup001",
     "path": [
       {
@@ -164,7 +164,7 @@
         "base_percent": null,
         "stated_cents": null
       },
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": null,
       "quantity_per_parent": null,
       "order_number": null,
@@ -238,7 +238,7 @@
         "base_percent": null,
         "stated_cents": null
       },
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": null,
       "quantity_per_parent": null,
       "order_number": null,
@@ -293,7 +293,7 @@
         "base_percent": null,
         "stated_cents": null
       },
-      "coa_revenue": 4000,
+      "ledger_account": 4000,
       "uid_tracking_category": null,
       "quantity_per_parent": null,
       "order_number": null,
@@ -344,7 +344,7 @@
         "replacement_cents": null,
         "stated_cents": null
       },
-      "coa_revenue": 4100,
+      "ledger_account": 4100,
       "uid_tracking_category": null,
       "quantity_per_parent": null,
       "order_number": null,
@@ -379,7 +379,7 @@
         "replacement_cents": null,
         "stated_cents": null
       },
-      "coa_revenue": 4700,
+      "ledger_account": 4700,
       "uid_tracking_category": null,
       "quantity_per_parent": null,
       "order_number": null,
@@ -402,14 +402,18 @@
   ],
   "bookings_breakdown": {
     "quoted": 16,
-    "reserved": 0,
-    "prepped": 0,
-    "out": 0,
-    "returned": 0,
+    "committed": 0,
+    "staged": 0,
+    "held": 0,
+    "ended": 0,
     "lost": 0,
     "damaged": 0,
     "cleaning": 0,
-    "maintenance": 0
+    "maintenance": 0,
+    "transit_to_holder": 0,
+    "transit_to_owner": 0,
+    "lost_unrecovered": 0,
+    "damaged_settled": 0
   },
   "totals": {
     "discount_amount_cents": 10300,

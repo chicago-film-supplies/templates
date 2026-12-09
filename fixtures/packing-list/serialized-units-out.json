@@ -128,13 +128,17 @@
           "breakdown": {
             "cleaning": 0,
             "damaged": 0,
-            "lost": 11,
+            "lost": 0,
             "maintenance": 0,
-            "out": 200,
-            "prepped": 0,
+            "held": 200,
+            "staged": 0,
             "quoted": 0,
-            "reserved": 0,
-            "returned": 0
+            "committed": 0,
+            "ended": 0,
+            "transit_to_holder": 0,
+            "transit_to_owner": 0,
+            "lost_unrecovered": 11,
+            "damaged_settled": 0
           },
           "bookings": [
             {
@@ -150,11 +154,15 @@
                 "damaged": 0,
                 "lost": 0,
                 "maintenance": 0,
-                "out": 85,
-                "prepped": 0,
+                "held": 85,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0
+                "committed": 0,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": [
                 {
@@ -177,7 +185,7 @@
                 "damaged": [],
                 "lost": [],
                 "maintenance": [],
-                "out": [
+                "held": [
                   1001,
                   1002,
                   1003,
@@ -264,8 +272,12 @@
                   1086,
                   1087
                 ],
-                "prepped": [],
-                "returned": []
+                "staged": [],
+                "ended": [],
+                "damaged_settled": [],
+                "lost_unrecovered": [],
+                "transit_to_holder": [],
+                "transit_to_owner": []
               }
             },
             {
@@ -281,11 +293,15 @@
                 "damaged": 0,
                 "lost": 0,
                 "maintenance": 0,
-                "out": 43,
-                "prepped": 0,
+                "held": 43,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0
+                "committed": 0,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": [
                 {
@@ -318,11 +334,15 @@
                 "damaged": 0,
                 "lost": 0,
                 "maintenance": 0,
-                "out": 4,
-                "prepped": 0,
+                "held": 4,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0
+                "committed": 0,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": [
                 {
@@ -355,11 +375,15 @@
                 "damaged": 0,
                 "lost": 0,
                 "maintenance": 0,
-                "out": 4,
-                "prepped": 0,
+                "held": 4,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0
+                "committed": 0,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": [
                 {
@@ -390,13 +414,17 @@
               "breakdown": {
                 "cleaning": 0,
                 "damaged": 0,
-                "lost": 11,
+                "lost": 0,
                 "maintenance": 0,
-                "out": 64,
-                "prepped": 0,
+                "held": 64,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0
+                "committed": 0,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 11,
+                "damaged_settled": 0
               },
               "stores": [
                 {
@@ -452,7 +480,8 @@
                 "uid_order": "0Vf8CyXIqyggYRKt0MVF",
                 "quantity_ordered": 85,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "0Vf8CyXIqyggYRKt0MVF:0q6NhsjASVnRH5PqKLKP:dbf33c46-6b15-4669-b8a4-eb6e399d3f09",
               "owner_path": null,
@@ -478,7 +507,8 @@
                 "uid_order": "0Vf8CyXIqyggYRKt0MVF",
                 "quantity_ordered": 43,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "0Vf8CyXIqyggYRKt0MVF:9Mh47G21XUYW71ehVx7p:dbf33c46-6b15-4669-b8a4-eb6e399d3f09:a027e45b0f50",
               "owner_path": null,
@@ -504,7 +534,8 @@
                 "uid_order": "0Vf8CyXIqyggYRKt0MVF",
                 "quantity_ordered": 4,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "0Vf8CyXIqyggYRKt0MVF:lMxUI8nQ7ZqMd4cWqmq0:dbf33c46-6b15-4669-b8a4-eb6e399d3f09:a027e45b0f50",
               "owner_path": null,
@@ -530,7 +561,8 @@
                 "uid_order": "0Vf8CyXIqyggYRKt0MVF",
                 "quantity_ordered": 4,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "0Vf8CyXIqyggYRKt0MVF:tjdX11xfcxOeTirjL7df:dbf33c46-6b15-4669-b8a4-eb6e399d3f09:a027e45b0f50",
               "owner_path": null,
@@ -555,7 +587,8 @@
                 "uid_order": "0Vf8CyXIqyggYRKt0MVF",
                 "quantity_ordered": 75,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "0Vf8CyXIqyggYRKt0MVF:DG610dKUU7Zu85CwyxYX:dbf33c46-6b15-4669-b8a4-eb6e399d3f09",
               "owner_path": null,
@@ -595,7 +628,8 @@
                 "uid_order": "0Vf8CyXIqyggYRKt0MVF",
                 "quantity_ordered": 2,
                 "substituted_for": [],
-                "exchanged_for": []
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": null,
               "owner_path": null,

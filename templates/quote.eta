@@ -311,8 +311,8 @@ const replacementLine = (item) => {
 <%/* Composed from the frozen chain — see the same note on `invoice.eta`. */%>
 <%~ await includeAsync("@partials/shared/letterhead.eta", {
      title: `Quote #${order.number}`,
-     customer_name: it.organizations.composeOrgName(order.organization.path),
-     billing_address: order.organization.billing_address,
+     customer_name: it.organizations.composeOrgName(order.counterparty.path),
+     billing_address: order.counterparty.billing_address,
    }) %>
 
 <%/* FOUR FIELDS, EACH LABELLED BY ITS OWN ROW-SCOPED <th>:

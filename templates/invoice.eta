@@ -99,16 +99,13 @@ const DISAMBIGUATED_ITEM_TYPES = new Set(["rental", "sale"]);
 // So this document reports ROLLUPS and cannot itemise them; do not add a
 // payments table here, because there is no data behind it.
 //
-// `?? 0` on every read: `amount_credited_cents` and `amount_void_cents` are
-// bare `.optional()` with NO default, so an older invoice legitimately carries
-// neither.
-const amountPaidCents = totals.amount_paid_cents ?? 0;
-const amountCreditedCents = totals.amount_credited_cents ?? 0;
-const amountDueCents = totals.amount_due_cents ?? 0;
+// All of them are required on a stored invoice (custody W2, billing 272).
+const amountPaidCents = totals.amount_paid_cents;
+const amountCreditedCents = totals.amount_credited_cents;
+const amountDueCents = totals.amount_due_cents;
 
 // Rows appended after Total, formatted HERE rather than in the shared partial:
-// a partial that formatted them would be deciding what `?? 0` means for a field
-// it cannot see. Credits only appear when there are any — a "$0.00 credited"
+// a partial cannot see the fields behind them. Credits only appear when there are any — a "$0.00 credited"
 // row states an absence as if it were a fact.
 const settlementRows = [
   { label: "Amount Paid:", value: it.money.formatCents(amountPaidCents) },
@@ -165,7 +162,7 @@ const showOrderBanner = (invoice.number_orders || []).length > 1;
 %>
 <div id="grid-wrapper" style="--block-3-fraction: calc(<%= addressBoundary %> / <%= addressColumnCount %>)">
 <%/* The customer name is COMPOSED from the frozen chain, not read off the
-     snapshot's `name` scalar — `organization.path` is what an issued document
+     snapshot's `name` scalar — `counterparty.path` is what an issued document
      must resolve when it is re-rendered later, and the scalar is being removed
      (`api-cloudrun/.claude/plans/org-name-is-derived.md`). The two agree by
      construction on every document written since `@cfs/core@10.0.0-beta.303`,
@@ -173,8 +170,8 @@ const showOrderBanner = (invoice.number_orders || []).length > 1;
      sets `name: composeOrgName(path)`. */%>
 <%~ await includeAsync("@partials/shared/letterhead.eta", {
      title: `Invoice #${invoice.number}`,
-     customer_name: it.organizations.composeOrgName(invoice.organization.path),
-     billing_address: invoice.organization.billing_address,
+     customer_name: it.organizations.composeOrgName(invoice.counterparty.path),
+     billing_address: invoice.counterparty.billing_address,
    }) %>
 
 <table id="details">

@@ -20,7 +20,7 @@
   },
   "subject": "Sample..",
   "reference": null,
-  "organization": {
+  "counterparty": {
     "uid": "2wtsuMafEGI3WY6KsD3X",
     "path": [
       {
@@ -181,9 +181,8 @@
         "bf3609df-3e27-4402-8989-0ace81f12a3e",
         "77LKBYcC09u1PZFhxmDJ"
       ],
-      "coa_revenue": 4700,
+      "ledger_account": 4700,
       "uid_tracking_category": "SvepSLUkOiIGnUjcKvse",
-      "xero_id": "b02a74e2-b87e-463e-a4f3-4584779dbddf",
       "crms_id": 372,
       "zero_priced": null,
       "quantity_per_parent": null,
@@ -246,9 +245,8 @@
         "cd245e33-e37f-4ae1-bc49-5d2c7599fdeb",
         "KEjzPt7pI1hNgKtiZC8n"
       ],
-      "coa_revenue": 4100,
+      "ledger_account": 4100,
       "uid_tracking_category": "NL4IQCGf44kx1NaK2x9Y",
-      "xero_id": "9ff310f2-78f3-438e-a0eb-1ea7a63e95f7",
       "crms_id": 264,
       "zero_priced": false,
       "quantity_per_parent": null,

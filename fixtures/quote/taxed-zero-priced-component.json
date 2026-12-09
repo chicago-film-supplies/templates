@@ -2,7 +2,7 @@
   "uid": "S20xjunK2qYSdH1PVY2X",
   "number": 1004,
   "status": "complete",
-  "organization": {
+  "counterparty": {
     "uid": "nTpq3YIY4cth5todd4PV",
     "path": [
       {
@@ -155,7 +155,7 @@
       ],
       "inclusion_type": null,
       "zero_priced": null,
-      "coa_revenue": 4200,
+      "ledger_account": 4200,
       "uid_tracking_category": "19p1VOVHOYMyFF1Xj5BZ",
       "quantity_per_parent": null,
       "crms_id": null,
@@ -231,7 +231,7 @@
       ],
       "inclusion_type": "mandatory",
       "zero_priced": true,
-      "coa_revenue": 4200,
+      "ledger_account": 4200,
       "uid_tracking_category": "19p1VOVHOYMyFF1Xj5BZ",
       "quantity_per_parent": null,
       "crms_id": null,
@@ -285,14 +285,18 @@
   ],
   "bookings_breakdown": {
     "quoted": 0,
-    "reserved": 0,
-    "prepped": 0,
-    "out": 10,
-    "returned": 0,
+    "committed": 0,
+    "staged": 0,
+    "held": 10,
+    "ended": 0,
     "lost": 0,
     "damaged": 0,
     "cleaning": 0,
-    "maintenance": 0
+    "maintenance": 0,
+    "transit_to_holder": 0,
+    "transit_to_owner": 0,
+    "lost_unrecovered": 0,
+    "damaged_settled": 0
   },
   "crms_id": 1031,
   "crms_status": "Open",
