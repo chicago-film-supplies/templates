@@ -122,13 +122,13 @@ jobs:
   templates-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
           # Needed for `git merge-base origin/<base> HEAD` in the blame step.
           # `visual-diff.yml` already checks out this way for the same reason.
           fetch-depth: 0
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@v2.0.5
         with:
           deno-version: v2.x
 
