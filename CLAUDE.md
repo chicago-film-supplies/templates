@@ -389,7 +389,7 @@ form, a missing `@`, or a computed name — naming the near match.
 
 `it.icons.svg(name, opts)` returns **inline SVG** for any lucide icon; `it.icons.has(name)` gates a data-driven name. Emit raw — `<%~ it.icons.svg("truck") %>`, not `<%= %>`.
 
-Inline is the only shape available, not a preference: both render paths set Gotenberg's `failOnResourceLoadingFailed=true`, and header/footer partials render in an isolated Chromium frame that loads **no** external resources at all. An icon font, a CDN sprite and an `<img src>` each fail the whole document. Never paste raw `<svg>` into an `.eta` instead — besides the duplication, a self-closing `/>` next to a money-named identifier is a plausible false positive for `money-lint.yml`'s Rule 3.
+Inline is the only shape available, not a preference: Gotenberg's Chromium refuses every network fetch (`api-cloudrun/gotenberg/Dockerfile`, api-cloudrun#1554), and header/footer partials render in an isolated Chromium frame that loads **no** external resources at all. An icon font, a CDN sprite or an `<img src>` renders **missing**, silently. It does not fail the document, despite `failOnResourceLoadingFailed=true`: a refused fetch is not a load error, so nothing goes red and the golden is the only thing that would show it. Never paste raw `<svg>` into an `.eta` instead — besides the duplication, a self-closing `/>` next to a money-named identifier is a plausible false positive for `money-lint.yml`'s Rule 3.
 
 An unknown name **throws** (listing near matches) rather than rendering nothing — a blank icon is invisible in a PDF and would ship.
 
