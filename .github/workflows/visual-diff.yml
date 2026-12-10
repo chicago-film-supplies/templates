@@ -112,7 +112,7 @@ jobs:
       - name: Authenticate to GCP (WIF)
         if: steps.changed.outputs.git_paths != ''
         id: auth
-        uses: google-github-actions/auth@v2.1.13
+        uses: google-github-actions/auth@v3.0.0
         with:
           workload_identity_provider: ${{ steps.env.outputs.wif_provider }}
           service_account: ${{ steps.env.outputs.golden_diff_sa }}
