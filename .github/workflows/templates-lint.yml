@@ -124,6 +124,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           # Needed for `git merge-base origin/<base> HEAD` in the blame step.
           # `visual-diff.yml` already checks out this way for the same reason.
           fetch-depth: 0
@@ -164,9 +165,11 @@ jobs:
         # `!cancelled()` too: a failed lockfile guard must not skip this, or
         # the scoped guards below would run UNSCOPED and over-blame the PR.
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
           set -euo pipefail
-          BASE_SHA=$(git merge-base "origin/${{ github.base_ref }}" HEAD)
+          BASE_SHA=$(git merge-base "origin/$BASE_REF" HEAD)
           git diff --name-only "$BASE_SHA" HEAD > /tmp/changed-files.txt
           echo "Changed files:"; cat /tmp/changed-files.txt
 
@@ -237,13 +240,15 @@ jobs:
       # positive finding, which is a fact about the PR's own content.
       - name: Lint deployed enums
         if: ${{ !cancelled() }}
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
         run: |
           if [ -f /tmp/changed-files.txt ]; then
             deno task lint:deployed-enums \
-              --base="${{ github.base_ref || 'main' }}" \
+              --base="$BASE_REF" \
               --blame-changed-files=/tmp/changed-files.txt
           else
-            deno task lint:deployed-enums --base="${{ github.base_ref || 'main' }}"
+            deno task lint:deployed-enums --base="$BASE_REF"
           fi
 
       # 3c. RENDER CONFIG — every `it.doc.<path>` in a sidecar's
