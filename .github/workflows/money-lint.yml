@@ -67,7 +67,7 @@ jobs:
   money-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.4.0
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           # Needed for `git merge-base origin/<base> HEAD` in the blame step
@@ -114,7 +114,7 @@ jobs:
   money-lint-ratchet:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.4.0
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: denoland/setup-deno@v2.0.5
