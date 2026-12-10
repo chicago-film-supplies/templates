@@ -233,3 +233,4 @@ const showOrderBanner = groups.length > 1;
   </table>
 </section>
 </div>
+<%/* throwaway: makes visual-diff authenticate. Never merged. */%>
