@@ -67,14 +67,14 @@ jobs:
   money-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
           # Needed for `git merge-base origin/<base> HEAD` in the blame step
           # below. `visual-diff.yml` already checks out this way for the same
           # reason; `templates-lint.yml` does now too.
           fetch-depth: 0
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@v2.0.5
         with:
           deno-version: v2.x
 
@@ -114,10 +114,10 @@ jobs:
   money-lint-ratchet:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@v2.0.5
         with:
           deno-version: v2.x
       - name: Check the money budgets against the code
