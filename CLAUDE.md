@@ -143,6 +143,10 @@ A `render.footer`/`render.header` partial is its OWN document in an isolated Chr
 
 **Authoring reference:** the `cfs-template-authoring` skill (plugin `cfs-skills@cfs`, auto-installed via `.claude/settings.json`) is the canonical deep reference — render context (`it.*`), sidecar schema, overlay semantics, order data shape, price fields, fixtures/goldens. Consult it before writing template content. The pipeline side (lifecycle, publish invariants, golden gate, RBAC) is `api-cloudrun/.claude/skills/templates/SKILL.md`.
 
+## Workflows are locked
+
+After adding a workflow or editing a `uses:` line, run `gh actions-lock` (once: `gh extension install github/gh-actions-lock`) and commit `.github/workflows/actions.lock` with it. GitHub refuses a workflow the lockfile does not list. Full reference: § *GitHub Actions: lockfiles and pins* in api-cloudrun's `infra-releases` skill.
+
 ## Repo layout (sidecar + convention)
 
 ```
