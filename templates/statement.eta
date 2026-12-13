@@ -486,3 +486,5 @@ const accountsText = subAccountCount > 0
 </section>
   <footer></footer>
 </div>
+
+<p>Golden image check</p>
