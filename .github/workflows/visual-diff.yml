@@ -73,10 +73,12 @@ jobs:
           BASE="$BASE_REF"
           if [ "$BASE" = "main" ]; then
             echo "api_url=${{ secrets.API_URL_PROD }}" >> "$GITHUB_OUTPUT"
+            echo "files_url=https://api.chicagofilmsupplies.com/uploads" >> "$GITHUB_OUTPUT"
             echo "wif_provider=${{ secrets.WIF_PROVIDER_PROD }}" >> "$GITHUB_OUTPUT"
             echo "golden_diff_sa=${{ secrets.GOLDEN_DIFF_SA_PROD }}" >> "$GITHUB_OUTPUT"
           else
             echo "api_url=${{ secrets.API_URL_DEV }}" >> "$GITHUB_OUTPUT"
+            echo "files_url=https://dev-api.chicagofilmsupplies.com/uploads" >> "$GITHUB_OUTPUT"
             echo "wif_provider=${{ secrets.WIF_PROVIDER_DEV }}" >> "$GITHUB_OUTPUT"
             echo "golden_diff_sa=${{ secrets.GOLDEN_DIFF_SA_DEV }}" >> "$GITHUB_OUTPUT"
           fi
@@ -125,6 +127,8 @@ jobs:
         if: steps.changed.outputs.git_paths != ''
         env:
           API_URL: ${{ steps.env.outputs.api_url }}
+          # Where a signed-in person opens a render. Not API_URL: a secret prints as ***.
+          FILES_URL: ${{ steps.env.outputs.files_url }}
           ID_TOKEN: ${{ steps.auth.outputs.id_token }}
           BASE_REF: ${{ github.base_ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -254,7 +258,7 @@ jobs:
                 echo "✓ $gp: match across $(printf '%s' "$body" | jq -r '.results | length') fixture(s)" ;;
               no-golden)
                 echo "✓ $gp: no-golden — at least one fixture awaits its first bless"
-                printf '%s' "$body" | jq -r '.results[] | select(.verdict=="no-golden") | "    bless: \(.fixture) → https://ucarecdn.com/\(.image_uuids.candidate)/"' ;;
+                printf '%s' "$body" | jq -r '.results[] | select(.verdict=="no-golden") | "    bless: \(.fixture) → \(env.FILES_URL)/\(.image_keys.candidate)"' ;;
               no-fixtures)
                 echo "ℹ $gp: no-fixtures — capture a source doc in the manager to enable golden review" ;;
               diff)
@@ -267,8 +271,8 @@ jobs:
                        elif .delta == 1 then
                          " — the page changed SIZE, so there was no aligned comparison"
                        else "" end)
-                    + "\n      candidate: https://ucarecdn.com/\(.image_uuids.candidate)/"
-                    + "\n      diff:      https://ucarecdn.com/\(.image_uuids.diff)/"'
+                    + "\n      candidate: \(env.FILES_URL)/\(.image_keys.candidate)"
+                    + "\n      diff:      \(env.FILES_URL)/\(.image_keys.diff)"'
                 # One annotation per diffed FIXTURE, on the golden it differs
                 # from — that baseline is what approving the renders replaces.
                 while IFS=$'\t' read -r fixture delta; do
