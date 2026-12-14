@@ -94,6 +94,11 @@
       "params": {
         "hide_zero_priced_components": true
       }
+    },
+    {
+      "slug": "multi-dest",
+      "label": "Multi-destination",
+      "description": "The only MULTI-DESTINATION fixture, and it is hand-built because it has to be: measured 2026-08-23 over ALL 994 prod orders — not the 200-order dev sample this note used to rest on — every single one has exactly one destination, so this shape cannot be captured. Do not \"clean it up\" into a capture. Two destinations — customer-collecting from our counter (charge window == delivery window) plus a we-deliver stage with a divergent charge window — which is the only thing that exercises per-destination banner rows in the items table, the legend variants, and the conditional Dates Charged row. Items, prices and taxes are drawn from real orders; the organization, contacts, venues and instructions are invented. It is not run through applyPii — there is no capture to run — so every mask-tagged leaf is written by hand from @cfs/core/utils/fixture-pii's own vocabularies (FAKE_ORGANIZATIONS, FAKE_PLACES, FAKE_STREETS, FAKE_FIRST_NAMES/FAKE_LAST_NAMES, FAKE_UNIT_PREFIXES) and its self-announcing filler, so maskVerdict settles it exactly as it settles a captured fixture. Keep it that way when you edit it: the fixture-PII guard has no carve-out for hand-built fixtures, deliberately — a carve-out is precisely where a genuinely leaked address would hide. One consequence to expect rather than repair: the counter destination is no longer named for our own counter, so what identifies it here is its charge window equalling its delivery window plus customer_collecting/customer_returning being true, not its label."
     }
   ],
   "render": {
