@@ -52,8 +52,9 @@ jobs:
   visual-diff:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0 # need the base ref to diff changed files
 
       # ── Per-env API + audience mapping ──────────────────────────────
@@ -63,17 +64,21 @@ jobs:
       # repo secrets (see infra/RUNBOOK-golden-diff.md).
       - name: Resolve target env
         id: env
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
           # Base branch selects the env. Each env has its OWN WIF provider, CI
           # service account, and API URL/audience (dev → cfs-dev-3100, prod →
           # cfs-3100), so all three are per-env *_DEV/*_PROD repo secrets.
-          BASE="${{ github.base_ref }}"
+          BASE="$BASE_REF"
           if [ "$BASE" = "main" ]; then
             echo "api_url=${{ secrets.API_URL_PROD }}" >> "$GITHUB_OUTPUT"
+            echo "files_url=https://api.chicagofilmsupplies.com/uploads" >> "$GITHUB_OUTPUT"
             echo "wif_provider=${{ secrets.WIF_PROVIDER_PROD }}" >> "$GITHUB_OUTPUT"
             echo "golden_diff_sa=${{ secrets.GOLDEN_DIFF_SA_PROD }}" >> "$GITHUB_OUTPUT"
           else
             echo "api_url=${{ secrets.API_URL_DEV }}" >> "$GITHUB_OUTPUT"
+            echo "files_url=https://dev-api.chicagofilmsupplies.com/uploads" >> "$GITHUB_OUTPUT"
             echo "wif_provider=${{ secrets.WIF_PROVIDER_DEV }}" >> "$GITHUB_OUTPUT"
             echo "golden_diff_sa=${{ secrets.GOLDEN_DIFF_SA_DEV }}" >> "$GITHUB_OUTPUT"
           fi
@@ -91,15 +96,17 @@ jobs:
       #
       # `--no-lock` and no imports: this runs before anything resolves the import
       # map, and must not rewrite deno.lock in the runner.
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@v2.0.5
         with:
           deno-version: v2.x
 
       - name: Detect changed git_paths
         id: changed
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
           set -euo pipefail
-          BASE_SHA=$(git merge-base "origin/${{ github.base_ref }}" HEAD)
+          BASE_SHA=$(git merge-base "origin/$BASE_REF" HEAD)
           GPS=$(deno run --no-lock --allow-read --allow-run=git scripts/renderFamilies.ts --base="$BASE_SHA")
           echo "git_paths=$GPS" >> "$GITHUB_OUTPUT"
           echo "Affected git_paths: $GPS"
@@ -107,7 +114,7 @@ jobs:
       - name: Authenticate to GCP (WIF)
         if: steps.changed.outputs.git_paths != ''
         id: auth
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@v3.0.0
         with:
           workload_identity_provider: ${{ steps.env.outputs.wif_provider }}
           service_account: ${{ steps.env.outputs.golden_diff_sa }}
@@ -120,10 +127,14 @@ jobs:
         if: steps.changed.outputs.git_paths != ''
         env:
           API_URL: ${{ steps.env.outputs.api_url }}
+          # Where a signed-in person opens a render. Not API_URL: a secret prints as ***.
+          FILES_URL: ${{ steps.env.outputs.files_url }}
           ID_TOKEN: ${{ steps.auth.outputs.id_token }}
           BASE_REF: ${{ github.base_ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           HEAD_REF: ${{ github.head_ref }}
+          # PR-controlled (file names), so env, never template expansion.
+          GIT_PATHS: ${{ steps.changed.outputs.git_paths }}
         run: |
           set -uo pipefail
           fail=0
@@ -145,7 +156,7 @@ jobs:
             [ -n "$1" ] && props="file=$(esc_prop "$1"),"
             printf '::error %stitle=%s::%s\n' "$props" "$(esc_prop "$2")" "$(esc_data "$3")"
           }
-          for gp in ${{ steps.changed.outputs.git_paths }}; do
+          for gp in $GIT_PATHS; do
             echo "::group::golden-diff: $gp"
 
             # Retry-with-backoff to absorb Gotenberg cold start (B6). Only a
@@ -198,6 +209,16 @@ jobs:
               else
                 echo "HTTP $code: $body"
                 verdict="renderer-unavailable"
+                # A 4xx is PERMANENT for this run — except 408/429, which are
+                # load — so stop on attempt 1 instead of burning the 20+40+60+80s
+                # backoff. The common one is 422 RENDERER_REJECTED: Gotenberg
+                # itself refused the API's request form (the 8→9 `fullPage` 400
+                # class, api-cloudrun#1558), which no retry can clear. 401/403
+                # are permanent too: the ID token is minted once per job.
+                case "$code" in
+                  408|429) ;;
+                  4??) verdict="request-rejected"; break ;;
+                esac
               fi
 
               # Don't sleep after the LAST attempt — there is nothing left to
@@ -237,7 +258,7 @@ jobs:
                 echo "✓ $gp: match across $(printf '%s' "$body" | jq -r '.results | length') fixture(s)" ;;
               no-golden)
                 echo "✓ $gp: no-golden — at least one fixture awaits its first bless"
-                printf '%s' "$body" | jq -r '.results[] | select(.verdict=="no-golden") | "    bless: \(.fixture) → https://ucarecdn.com/\(.image_uuids.candidate)/"' ;;
+                printf '%s' "$body" | jq -r '.results[] | select(.verdict=="no-golden") | "    bless: \(.fixture) → \(env.FILES_URL)/\(.image_keys.candidate)"' ;;
               no-fixtures)
                 echo "ℹ $gp: no-fixtures — capture a source doc in the manager to enable golden review" ;;
               diff)
@@ -250,14 +271,31 @@ jobs:
                        elif .delta == 1 then
                          " — the page changed SIZE, so there was no aligned comparison"
                        else "" end)
-                    + "\n      candidate: https://ucarecdn.com/\(.image_uuids.candidate)/"
-                    + "\n      diff:      https://ucarecdn.com/\(.image_uuids.diff)/"'
+                    + "\n      candidate: \(env.FILES_URL)/\(.image_keys.candidate)"
+                    + "\n      diff:      \(env.FILES_URL)/\(.image_keys.diff)"'
                 # One annotation per diffed FIXTURE, on the golden it differs
                 # from — that baseline is what approving the renders replaces.
                 while IFS=$'\t' read -r fixture delta; do
                   annotate_error "goldens/$BASE_REF/$gp/$fixture.png" "visual-diff › diff" \
                     "$gp / $fixture renders differently from its approved golden (delta $delta). If the change is intended, review the visual diff and approve the renders in the manager; otherwise fix the template."
                 done < <(printf '%s' "$body" | jq -r '.results[] | select(.verdict=="diff") | [.fixture, (.delta|tostring)] | @tsv')
+                fail=1 ;;
+              request-rejected)
+                # The API answered with a permanent 4xx (see the loop). Say which,
+                # and quote the API's own message: for RENDERER_REJECTED it is
+                # Gotenberg's reason, which names the offending form field.
+                err_code=$(printf '%s' "$body" | jq -r '.error.code // empty' 2>/dev/null) || err_code=""
+                err_msg=$(printf '%s' "$body" | jq -r '.error.message // empty' 2>/dev/null) || err_msg=""
+                [ -n "$err_msg" ] || err_msg=$(printf '%s' "$body" | head -c 600)
+                if [ "$err_code" = "RENDERER_REJECTED" ]; then
+                  echo "✗ $gp: Gotenberg REJECTED the API's render request (HTTP $code) — not a visual regression, and a re-run will not clear it."
+                  annotate_error "" "visual-diff › renderer-rejected" \
+                    "$gp: Gotenberg refused the API's request form, so no visual comparison was made. This is an API↔Gotenberg mismatch, not a template problem, and a re-run will not clear it. Reason: $err_msg"
+                else
+                  echo "✗ $gp: the API rejected the visual-diff request (HTTP $code${err_code:+ $err_code}) — a re-run will not clear it."
+                  annotate_error "" "visual-diff › request-rejected" \
+                    "$gp: the visual-diff request was rejected on attempt 1 (HTTP $code${err_code:+, $err_code}), so no visual comparison was made and it was not retried. A re-run will not clear it. The API said: $err_msg"
+                fi
                 fail=1 ;;
               renderer-unavailable|*)
                 echo "✗ $gp: renderer unavailable after retries — NOT a visual regression; retry the job."

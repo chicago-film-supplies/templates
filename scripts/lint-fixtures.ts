@@ -160,9 +160,13 @@ for (const gitPath of gitPaths) {
 
 // ── Fold ────────────────────────────────────────────────────────────
 
-const { findings, advisories, tally, ungatedFamilies, fixturedUngatedFamilies } = lintFixtureSet(
-  { families },
-);
+// Severity is core's decision alone. This repo enforced check 2c
+// (`pii-identity`) ahead of core via a local promotion set (#484) until core
+// made it blocking (core#137); a CI stricter than the API's preview is
+// tolerable only as a rollout step, never as a resting state.
+const { findings, advisories, tally, ungatedFamilies, fixturedUngatedFamilies } = lintFixtureSet({
+  families,
+});
 
 // ── Report ──────────────────────────────────────────────────────────
 //
@@ -276,8 +280,9 @@ const mentionsMask = (fs: { check: string }[]) => fs.some((f) => f.check === "pi
  * is fair to hold accountable; an advisory holds nobody accountable, so scoping
  * it would only hide it.
  *
- * ⚠️ **Nothing produces one today** (core's `LintFinding.severity`) — check 2b
- * was the only producer and it flipped. Kept because the seam is how the next
+ * ⚠️ **Nothing reaches this list today** (core's `LintFinding.severity`) —
+ * checks 2b and 2c (`pii-identity`, core#137) both flipped to blocking in
+ * core. Kept because the seam is how the next
  * rule over an existing corpus ships, and a presenter that silently drops a
  * category is how an advisory becomes a check that does not exist.
  */

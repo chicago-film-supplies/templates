@@ -20,8 +20,7 @@
   },
   "subject": "Sample subject......",
   "reference": "PO #12398",
-  "notes": "Sample notes.......",
-  "organization": {
+  "counterparty": {
     "uid": "WzIFDsAPL5jPC0jDoWoM",
     "path": [
       {
@@ -59,7 +58,7 @@
   },
   "destinations": [
     {
-      "uid_order": "9hh6QasbzQ0XblAWoVI7",
+      "uid_source": "9hh6QasbzQ0XblAWoVI7",
       "uid": "4457e428-9a0e-4f5c-9857-49dc3cef0bc5",
       "dates": {
         "delivery_start": "2025-05-13T09:00:00.000-05:00",
@@ -86,8 +85,7 @@
         "charge_windows": [
           {
             "start": "2025-05-13T09:00:00.000-05:00",
-            "end": "2025-05-20T15:00:00.000-05:00",
-            "days": 6
+            "end": "2025-05-20T15:00:00.000-05:00"
           }
         ]
       },
@@ -150,7 +148,8 @@
         "9hh6QasbzQ0XblAWoVI7",
         "4457e428-9a0e-4f5c-9857-49dc3cef0bc5"
       ],
-      "description": ""
+      "description": "",
+      "path_extension_for": null
     },
     {
       "uid": "1824d600-72e2-4335-80cd-cca29f08fa3d",
@@ -171,9 +170,6 @@
       "quantity": 11,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 1000,
-        "chargeable_days": 6,
-        "formula": "five_day_week",
         "subtotal_cents": 13200,
         "subtotal_discounted_cents": 13200,
         "discount": null,
@@ -194,7 +190,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 14652
+        "total_cents": 14652,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 1000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 6,
+            "den": 5
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "9hh6QasbzQ0XblAWoVI7",
@@ -202,13 +218,17 @@
         "1824d600-72e2-4335-80cd-cca29f08fa3d",
         "0q6NhsjASVnRH5PqKLKP"
       ],
-      "coa_revenue": 4000,
-      "tracking_category": "Walkies & Hotspots",
-      "xero_id": "95bdf0be-f6ac-48b7-8811-849f2de8e86e",
-      "xero_tracking_option_id": "6e52d128-5355-420b-9335-3e3be99a298a",
-      "crms_opportunity_id": 492,
+      "ledger_account": 4000,
+      "uid_tracking_category": "aXj4X9v9j5GDTIbFdVHU",
       "crms_id": 29,
-      "zero_priced": false
+      "zero_priced": false,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "9Mh47G21XUYW71ehVx7p",
@@ -218,9 +238,6 @@
       "quantity": 11,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 0,
-        "chargeable_days": 6,
-        "formula": "five_day_week",
         "subtotal_cents": 0,
         "subtotal_discounted_cents": 0,
         "discount": null,
@@ -241,7 +258,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 0
+        "total_cents": 0,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 0
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 6,
+            "den": 5
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "9hh6QasbzQ0XblAWoVI7",
@@ -250,13 +287,17 @@
         "0q6NhsjASVnRH5PqKLKP",
         "9Mh47G21XUYW71ehVx7p"
       ],
-      "coa_revenue": 4000,
-      "tracking_category": "Walkies & Hotspots",
-      "xero_id": "e276df2c-1efc-473c-952b-3d5e8b14d844",
-      "xero_tracking_option_id": "6e52d128-5355-420b-9335-3e3be99a298a",
-      "crms_opportunity_id": 492,
+      "ledger_account": 4000,
+      "uid_tracking_category": "aXj4X9v9j5GDTIbFdVHU",
       "crms_id": 61,
-      "zero_priced": true
+      "zero_priced": true,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "lMxUI8nQ7ZqMd4cWqmq0",
@@ -266,9 +307,6 @@
       "quantity": 2,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 0,
-        "chargeable_days": 6,
-        "formula": "five_day_week",
         "subtotal_cents": 0,
         "subtotal_discounted_cents": 0,
         "discount": null,
@@ -289,7 +327,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 0
+        "total_cents": 0,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 0
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 6,
+            "den": 5
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "9hh6QasbzQ0XblAWoVI7",
@@ -298,13 +356,17 @@
         "0q6NhsjASVnRH5PqKLKP",
         "lMxUI8nQ7ZqMd4cWqmq0"
       ],
-      "coa_revenue": 4000,
-      "tracking_category": "Walkies & Hotspots",
-      "xero_id": "66f0ae1d-6db3-4785-a5a7-4aa485aa0aa1",
-      "xero_tracking_option_id": "6e52d128-5355-420b-9335-3e3be99a298a",
-      "crms_opportunity_id": 492,
+      "ledger_account": 4000,
+      "uid_tracking_category": "aXj4X9v9j5GDTIbFdVHU",
       "crms_id": 62,
-      "zero_priced": true
+      "zero_priced": true,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "6EyuQGHOw00w7GPhmgVn",
@@ -314,9 +376,6 @@
       "quantity": 2,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 0,
-        "chargeable_days": 6,
-        "formula": "five_day_week",
         "subtotal_cents": 0,
         "subtotal_discounted_cents": 0,
         "discount": null,
@@ -337,7 +396,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 0
+        "total_cents": 0,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 0
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 6,
+            "den": 5
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "9hh6QasbzQ0XblAWoVI7",
@@ -346,13 +425,17 @@
         "0q6NhsjASVnRH5PqKLKP",
         "6EyuQGHOw00w7GPhmgVn"
       ],
-      "coa_revenue": 4000,
-      "tracking_category": "Walkies & Hotspots",
-      "xero_id": "70adb415-87c5-483c-a5ad-7e0f94fc70b3",
-      "xero_tracking_option_id": "6e52d128-5355-420b-9335-3e3be99a298a",
-      "crms_opportunity_id": 492,
+      "ledger_account": 4000,
+      "uid_tracking_category": "aXj4X9v9j5GDTIbFdVHU",
       "crms_id": 49,
-      "zero_priced": true
+      "zero_priced": true,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     }
   ],
   "totals": {
@@ -371,7 +454,9 @@
     "transaction_fees": [],
     "total_cents": 14652,
     "amount_paid_cents": 14652,
-    "amount_due_cents": 0
+    "amount_due_cents": 0,
+    "amount_credited_cents": 0,
+    "amount_void_cents": 0
   },
   "xero_id": "0b0cd415-cdc0-4e68-ab29-1df2ca07287f",
   "pdf_versions": [],

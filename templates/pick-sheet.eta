@@ -1,8 +1,8 @@
 <%
 // ── What this document IS, and what it is NOT ───────────────────────────────
 //
-// **The OPERATOR’s sheet.** One row per line, the units spread across the seven
-// `breakdown` state columns, both directions at once. It is the printable form
+// **The OPERATOR’s sheet.** One row per line, the units spread across the
+// `breakdown` stage columns, both directions at once. It is the printable form
 // of `/pick-sheet` — the same fold, the same rows, the same owner designation —
 // so a picker can carry the screen to the shelves.
 //
@@ -80,31 +80,32 @@ if (sheet.orders.length !== sheet.order_count) {
 
 // ── The columns ─────────────────────────────────────────────────────────────
 //
-// 🔴 **The seven bucket keys and their headings come from the DECLARATION**,
-// never from a literal list here. `BOOKING_BREAKDOWN_KEYS` and
-// `BOOKING_BREAKDOWN_LABELS` are declared beside `BookingBreakdownSchema` in
-// `@cfs/core`; the hand-written copy that used to sit in
-// `manager/src/utils/fulfillmentStage.ts` had drifted, saying "Out" where the
-// declaration said "Checked Out".
+// 🔴 **The stages and their headings come from the DECLARATION**
+// (`CUSTODY_STAGES`, `OUTBOUND_STAGE_LABELS` in `@cfs/core`), never from a list
+// of headings here: a second spelling of them has drifted before.
 //
-// ⭐ **The declaration now says "Out" as well** — the owner settled the wording
-// in the copy’s favour on 2026-09-09 — so that example no longer shows two live
-// strings. It still shows the MECHANISM, which is the point of citing it: a
-// second spelling is how the two come apart, whichever word wins. `out` is now
-// the one breakdown state that is not the past participle of its
-// `FULFILLMENT_STAGE_LABELS` action ("Check Out"), where `prepped` and
-// `returned` still are — deliberate, and bought with the width it saves as the
-// longest heading on a ten-column sheet.
+// Four of the declared stages draw a column only on a sheet that holds units
+// there. An order has no step into three of them, and the fourth, a loss nobody
+// expects back, leaves a picker nothing to do. Without the rule the headings
+// overprint at paper width (the goldens, at 1280px, do not show it).
+// ⚠️ "Only where held", never "never": a sheet must not drop units.
 //
-// ⚠️ `core/tests/fulfillment-stage.test.ts` pins the string, so a reappearing
-// copy still goes red. That closes the "nothing asserted either string" this
-// paragraph used to end on.
+// "Lost, not recovered" sits beside Lost, because "Maintenance" is wider than
+// its column and needs the page edge on its right.
 //
-// ⚠️ `"booked"` is NOT one of them. It is DERIVED — reserved + prepped +
-// out-unless-sale — so an eighth column for it would double-count three of the
-// seven.
-const bucketKeys = u.BOOKING_BREAKDOWN_KEYS;
-const bucketLabels = u.BOOKING_BREAKDOWN_LABELS;
+// ⚠️ "Booked" is NOT a stage. It is DERIVED from several of these, so a column
+// for it would count units twice.
+const ONLY_WHERE_HELD = ["transit_to_holder", "transit_to_owner", "lost_unrecovered", "damaged_settled"];
+const bucketKeys = u.CUSTODY_STAGES
+  .flatMap(function (key) {
+    return key === "lost" ? ["lost", "lost_unrecovered"] : key === "lost_unrecovered" ? [] : [key];
+  })
+  .filter(function (key) {
+    return !ONLY_WHERE_HELD.includes(key) || sheet.orders.some(function (order) {
+      return order.destinations.some(function (dest) { return dest.breakdown[key] > 0; });
+    });
+  });
+const bucketLabels = u.OUTBOUND_STAGE_LABELS;
 
 // ── The rows ────────────────────────────────────────────────────────────────
 //
@@ -260,9 +261,9 @@ const allRows = sections.flatMap(function (section) {
 // picker checks an asset tag against, and a page of nothing but bulk lines holds
 // no such row to find.
 //
-// ⭐ The seven bucket columns are NOT conditional, deliberately and against that
+// ⭐ The working-stage columns are NOT conditional, deliberately and against that
 // same rule. They are the document’s SUBJECT: a page where every unit sits in
-// `reserved` is telling a picker that nothing has been prepped yet, and a
+// `committed` is telling a picker that nothing has been prepped yet, and a
 // collapsing column set would make that page indistinguishable from one where
 // the buckets were never asked about. The Stock column is a property of a row;
 // these are the question.
@@ -275,8 +276,8 @@ const hasSerialized = allRows.some(function (row) { return row.stock_method === 
 // 2026-10-08).
 //
 // ⚠️ `units` is null on an UNTRACKED booking and on every booking a fixture
-// captured before core beta.635, and a tracked booking holding only `reserved`
-// units has named none yet — `reserved` and `quoted` are counts, not unit
+// captured before core beta.635, and a tracked booking holding only `committed`
+// units has named none yet — `committed` and `quoted` are counts, not unit
 // buckets. All three fall back to the word the column printed before, so a row
 // never reads as blank where the picker is meant to check a tag. A non-owner
 // occurrence gets null from `pickSheetLineBooking` and falls back the same way;
@@ -295,7 +296,7 @@ function unitLines(booking) {
   return lines.length > 0 ? lines : ["Serialized"];
 }
 
-// Item Description, Type, [Stock], the seven buckets.
+// Item Description, Type, [Stock], the stages.
 const itemColumnCount = 2 + (hasSerialized ? 1 : 0) + bucketKeys.length;
 
 // The second alignment edge of the page: the #items column boundary NEAREST THE
@@ -321,7 +322,7 @@ const returnSpan = addressColumnCount - addressBoundary;
 // ── What this template deliberately does NOT render ─────────────────────────
 //
 // • A unit total, at any level — not per row, not per destination, not for the
-//   sheet. Dropped on the owner’s instruction (2026-10-12). The seven bucket
+//   sheet. Dropped on the owner’s instruction (2026-10-12). The stage
 //   cells are the quantities; `PickSheetBooking.quantity`,
 //   `PickSheetDestination.quantity` and `PickSheet.quantity` are all still on
 //   the document and are deliberately not read.
@@ -503,7 +504,7 @@ const returnSpan = addressColumnCount - addressBoundary;
         <% bucketKeys.forEach(function (key) { %>
         <%/* An empty cell rather than a `0`, and the difference is legibility at
              arm's length: measured across every sampled booking, exactly ONE of
-             the seven buckets is non-zero on a given row, so printing the zeros
+             the stages is non-zero on a given row, so printing the zeros
              would put six noise digits beside every real one. */%>
         <td class="center"><%= booking && booking.breakdown[key] ? booking.breakdown[key] : "" %></td>
         <% }) %>

@@ -20,8 +20,7 @@
   },
   "subject": "Sample..",
   "reference": null,
-  "notes": "Sample text for notes...............................",
-  "organization": {
+  "counterparty": {
     "uid": "YWRsfgi3ARPpivx4eLh7",
     "path": [
       {
@@ -59,7 +58,7 @@
   },
   "destinations": [
     {
-      "uid_order": "JthKx7NpHmowJJBTr1gD",
+      "uid_source": "JthKx7NpHmowJJBTr1gD",
       "uid": "905051ca-9371-42b8-a256-ac07c23b75ae",
       "dates": {
         "delivery_start": "2026-08-06T09:00:00.000-05:00",
@@ -86,8 +85,7 @@
         "charge_windows": [
           {
             "start": "2026-08-06T09:00:00.000-05:00",
-            "end": "2026-08-06T09:00:00.000-05:00",
-            "days": 1
+            "end": "2026-08-06T09:00:00.000-05:00"
           }
         ]
       },
@@ -150,7 +148,8 @@
         "JthKx7NpHmowJJBTr1gD",
         "905051ca-9371-42b8-a256-ac07c23b75ae"
       ],
-      "description": ""
+      "description": "",
+      "path_extension_for": null
     },
     {
       "uid": "1c0485c6-472e-478d-b887-383b3e7d5ffc",
@@ -171,9 +170,6 @@
       "quantity": 3,
       "uid_tax_class": "Y1kxMxz7xC899ncCIMQH",
       "price": {
-        "base_cents": 1600,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 4800,
         "subtotal_discounted_cents": 4800,
         "discount": null,
@@ -186,7 +182,27 @@
             "amount_cents": 492
           }
         ],
-        "total_cents": 5292
+        "total_cents": 5292,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 1600
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "JthKx7NpHmowJJBTr1gD",
@@ -194,13 +210,17 @@
         "1c0485c6-472e-478d-b887-383b3e7d5ffc",
         "XAcldGBzqdP3226aeZ8d"
       ],
-      "coa_revenue": 4210,
-      "tracking_category": "Replacements",
-      "xero_id": "80944dda-1aaa-4e2c-ad48-abdf5c916de2",
-      "xero_tracking_option_id": "693879f2-c73d-4936-a47c-5abe53f0526e",
-      "crms_opportunity_id": 1002,
+      "ledger_account": 4210,
+      "uid_tracking_category": "5FoOYkx0IG9uiM9KTazl",
       "crms_id": 225,
-      "zero_priced": false
+      "zero_priced": false,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "1f3Axe7e6ftTY5DW9L2A",
@@ -210,9 +230,6 @@
       "quantity": 1,
       "uid_tax_class": "Y1kxMxz7xC899ncCIMQH",
       "price": {
-        "base_cents": 1600,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 1600,
         "subtotal_discounted_cents": 1600,
         "discount": null,
@@ -225,7 +242,27 @@
             "amount_cents": 164
           }
         ],
-        "total_cents": 1764
+        "total_cents": 1764,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 1600
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "JthKx7NpHmowJJBTr1gD",
@@ -233,13 +270,17 @@
         "1c0485c6-472e-478d-b887-383b3e7d5ffc",
         "1f3Axe7e6ftTY5DW9L2A"
       ],
-      "coa_revenue": 4210,
-      "tracking_category": "Replacements",
-      "xero_id": "637bf77f-3def-479f-a115-00baf73908d1",
-      "xero_tracking_option_id": "693879f2-c73d-4936-a47c-5abe53f0526e",
-      "crms_opportunity_id": 1002,
+      "ledger_account": 4210,
+      "uid_tracking_category": "5FoOYkx0IG9uiM9KTazl",
       "crms_id": 207,
-      "zero_priced": false
+      "zero_priced": false,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "PnjJ53HlRoW1xHnfBFPk",
@@ -249,9 +290,6 @@
       "quantity": 1,
       "uid_tax_class": "Y1kxMxz7xC899ncCIMQH",
       "price": {
-        "base_cents": 1600,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 1600,
         "subtotal_discounted_cents": 1600,
         "discount": null,
@@ -264,7 +302,27 @@
             "amount_cents": 164
           }
         ],
-        "total_cents": 1764
+        "total_cents": 1764,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 1600
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "JthKx7NpHmowJJBTr1gD",
@@ -272,13 +330,17 @@
         "1c0485c6-472e-478d-b887-383b3e7d5ffc",
         "PnjJ53HlRoW1xHnfBFPk"
       ],
-      "coa_revenue": 4210,
-      "tracking_category": "Replacements",
-      "xero_id": "87cdcd37-ca52-48df-9207-1bc6ddbc25cd",
-      "xero_tracking_option_id": "693879f2-c73d-4936-a47c-5abe53f0526e",
-      "crms_opportunity_id": 1002,
+      "ledger_account": 4210,
+      "uid_tracking_category": "5FoOYkx0IG9uiM9KTazl",
       "crms_id": 192,
-      "zero_priced": false
+      "zero_priced": false,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "custom-2a75960d-ed45-4d1d-b80a-5e5ce9587d07",
@@ -288,10 +350,7 @@
       "quantity": 9,
       "uid_tax_class": "Y1kxMxz7xC899ncCIMQH",
       "price": {
-        "base_cents": 2200,
         "base_percent": null,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 19800,
         "subtotal_discounted_cents": 19800,
         "discount": null,
@@ -312,7 +371,26 @@
             "type": "percent"
           }
         ],
-        "total_cents": 21830
+        "total_cents": 21830,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 2200
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "stated_cents": null
       },
       "path": [
         "JthKx7NpHmowJJBTr1gD",
@@ -320,7 +398,17 @@
         "1c0485c6-472e-478d-b887-383b3e7d5ffc",
         "custom-2a75960d-ed45-4d1d-b80a-5e5ce9587d07"
       ],
-      "zero_priced": false
+      "zero_priced": false,
+      "uid_tracking_category": null,
+      "ledger_account": 4800,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "crms_id": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     }
   ],
   "totals": {

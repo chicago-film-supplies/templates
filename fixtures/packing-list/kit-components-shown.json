@@ -13,7 +13,7 @@
     {
       "uid": "h2O0vI0LUb0OyBWi0gcR",
       "number": 1064,
-      "status": "reserved",
+      "status": "committed",
       "subject": "Sample..",
       "organization": {
         "uid": "w7ZopudzwKfVPUeZ66JV",
@@ -61,8 +61,7 @@
               "charge_windows": [
                 {
                   "start": "2026-10-22T09:00:00.000-05:00",
-                  "end": "2026-11-23T15:00:00.000-06:00",
-                  "days": 22
+                  "end": "2026-11-23T15:00:00.000-06:00"
                 }
               ]
             },
@@ -111,11 +110,15 @@
             "damaged": 0,
             "lost": 0,
             "maintenance": 0,
-            "out": 0,
-            "prepped": 0,
+            "held": 0,
+            "staged": 0,
             "quoted": 0,
-            "reserved": 109,
-            "returned": 0
+            "committed": 109,
+            "ended": 0,
+            "transit_to_holder": 0,
+            "transit_to_owner": 0,
+            "lost_unrecovered": 0,
+            "damaged_settled": 0
           },
           "bookings": [
             {
@@ -123,7 +126,7 @@
               "uid_product": "0q6NhsjASVnRH5PqKLKP",
               "name": "Walkie Talkie",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 40,
               "shortage": 0,
               "breakdown": {
@@ -131,11 +134,15 @@
                 "damaged": 0,
                 "lost": 0,
                 "maintenance": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 40,
-                "returned": 0
+                "committed": 40,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": [],
               "units": {
@@ -143,9 +150,13 @@
                 "damaged": [],
                 "lost": [],
                 "maintenance": [],
-                "out": [],
-                "prepped": [],
-                "returned": []
+                "held": [],
+                "staged": [],
+                "ended": [],
+                "damaged_settled": [],
+                "lost_unrecovered": [],
+                "transit_to_holder": [],
+                "transit_to_owner": []
               }
             },
             {
@@ -153,7 +164,7 @@
               "uid_product": "9Mh47G21XUYW71ehVx7p",
               "name": "Spare Battery w/ Belt Clip",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 20,
               "shortage": 0,
               "breakdown": {
@@ -161,11 +172,15 @@
                 "damaged": 0,
                 "lost": 0,
                 "maintenance": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 20,
-                "returned": 0
+                "committed": 20,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": [],
               "units": null
@@ -175,7 +190,7 @@
               "uid_product": "lMxUI8nQ7ZqMd4cWqmq0",
               "name": "Six Bank Charger",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 6,
               "shortage": 0,
               "breakdown": {
@@ -183,11 +198,15 @@
                 "damaged": 0,
                 "lost": 0,
                 "maintenance": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 6,
-                "returned": 0
+                "committed": 6,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": [],
               "units": null
@@ -197,7 +216,7 @@
               "uid_product": "tjdX11xfcxOeTirjL7df",
               "name": "Walkie Case (Large)",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 3,
               "shortage": 0,
               "breakdown": {
@@ -205,11 +224,15 @@
                 "damaged": 0,
                 "lost": 0,
                 "maintenance": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 3,
-                "returned": 0
+                "committed": 3,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": [],
               "units": null
@@ -219,7 +242,7 @@
               "uid_product": "DG610dKUU7Zu85CwyxYX",
               "name": "Surveillance Kit",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 40,
               "shortage": 0,
               "breakdown": {
@@ -227,11 +250,15 @@
                 "damaged": 0,
                 "lost": 0,
                 "maintenance": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 40,
-                "returned": 0
+                "committed": 40,
+                "ended": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": [],
               "units": null
@@ -269,7 +296,11 @@
                 "stock_method": "serialized",
                 "order_number": 1064,
                 "uid_order": "h2O0vI0LUb0OyBWi0gcR",
-                "quantity_ordered": 40
+                "quantity_ordered": 40,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "h2O0vI0LUb0OyBWi0gcR:0q6NhsjASVnRH5PqKLKP:d9269ee4-7d8d-468d-a01c-5689a2347976",
               "owner_path": null,
@@ -293,7 +324,10 @@
                 "stock_method": "bulk",
                 "order_number": 1064,
                 "uid_order": "h2O0vI0LUb0OyBWi0gcR",
-                "quantity_ordered": 20
+                "quantity_ordered": 20,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "h2O0vI0LUb0OyBWi0gcR:9Mh47G21XUYW71ehVx7p:d9269ee4-7d8d-468d-a01c-5689a2347976:a027e45b0f50",
               "owner_path": null,
@@ -317,7 +351,10 @@
                 "stock_method": "bulk",
                 "order_number": 1064,
                 "uid_order": "h2O0vI0LUb0OyBWi0gcR",
-                "quantity_ordered": 6
+                "quantity_ordered": 6,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "h2O0vI0LUb0OyBWi0gcR:lMxUI8nQ7ZqMd4cWqmq0:d9269ee4-7d8d-468d-a01c-5689a2347976:a027e45b0f50",
               "owner_path": null,
@@ -341,7 +378,10 @@
                 "stock_method": "bulk",
                 "order_number": 1064,
                 "uid_order": "h2O0vI0LUb0OyBWi0gcR",
-                "quantity_ordered": 3
+                "quantity_ordered": 3,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "h2O0vI0LUb0OyBWi0gcR:tjdX11xfcxOeTirjL7df:d9269ee4-7d8d-468d-a01c-5689a2347976:a027e45b0f50",
               "owner_path": null,
@@ -363,7 +403,11 @@
                 "stock_method": "bulk",
                 "order_number": 1064,
                 "uid_order": "h2O0vI0LUb0OyBWi0gcR",
-                "quantity_ordered": 40
+                "quantity_ordered": 40,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "h2O0vI0LUb0OyBWi0gcR:DG610dKUU7Zu85CwyxYX:d9269ee4-7d8d-468d-a01c-5689a2347976",
               "owner_path": null,

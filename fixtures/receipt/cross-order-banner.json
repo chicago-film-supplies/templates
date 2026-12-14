@@ -47,8 +47,8 @@
       "uid_order": "Qb7mVx2LpTdR9swKf3Na",
       "order_number": 1041,
       "custody": {
-        "from": "out",
-        "to": "returned"
+        "from": "held",
+        "to": "ended"
       },
       "lines": [],
       "reference": ""
@@ -64,8 +64,8 @@
       "uid_order": "Qb7mVx2LpTdR9swKf3Na",
       "order_number": 1041,
       "custody": {
-        "from": "out",
-        "to": "returned"
+        "from": "held",
+        "to": "ended"
       },
       "lines": [],
       "reference": ""
@@ -81,8 +81,8 @@
       "uid_order": "Zk9tHc4NrYbW6xJm2Dqe",
       "order_number": 1052,
       "custody": {
-        "from": "out",
-        "to": "returned"
+        "from": "held",
+        "to": "ended"
       },
       "lines": [],
       "reference": ""
@@ -98,8 +98,8 @@
       "uid_order": null,
       "order_number": null,
       "custody": {
-        "from": "out",
-        "to": "returned"
+        "from": "held",
+        "to": "ended"
       },
       "lines": [],
       "reference": ""

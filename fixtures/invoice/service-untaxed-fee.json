@@ -20,8 +20,7 @@
   },
   "subject": "Sample..",
   "reference": null,
-  "notes": null,
-  "organization": {
+  "counterparty": {
     "uid": "2wtsuMafEGI3WY6KsD3X",
     "path": [
       {
@@ -50,7 +49,7 @@
   },
   "destinations": [
     {
-      "uid_order": "32FiXcTNb7ubPW7Zd3Jv",
+      "uid_source": "32FiXcTNb7ubPW7Zd3Jv",
       "uid": "bf3609df-3e27-4402-8989-0ace81f12a3e",
       "dates": {
         "delivery_start": "2026-08-04T09:00:00.000-05:00",
@@ -77,8 +76,7 @@
         "charge_windows": [
           {
             "start": "2026-08-04T09:00:00.000-05:00",
-            "end": "2026-08-04T17:00:00.000-05:00",
-            "days": 1
+            "end": "2026-08-04T17:00:00.000-05:00"
           }
         ]
       },
@@ -141,7 +139,8 @@
         "32FiXcTNb7ubPW7Zd3Jv",
         "bf3609df-3e27-4402-8989-0ace81f12a3e"
       ],
-      "description": ""
+      "description": "",
+      "path_extension_for": null
     },
     {
       "uid": "77LKBYcC09u1PZFhxmDJ",
@@ -151,27 +150,48 @@
       "quantity": 1,
       "uid_tax_class": "F1VqGu0m6SbWMVLgLoV4",
       "price": {
-        "base_cents": 1400,
-        "chargeable_days": null,
-        "formula": "five_day_week",
         "subtotal_cents": 1400,
         "subtotal_discounted_cents": 1400,
         "discount": null,
         "taxes": [],
-        "total_cents": 1400
+        "total_cents": 1400,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 1400
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "32FiXcTNb7ubPW7Zd3Jv",
         "bf3609df-3e27-4402-8989-0ace81f12a3e",
         "77LKBYcC09u1PZFhxmDJ"
       ],
-      "coa_revenue": 4700,
-      "tracking_category": "Transaction Fees",
-      "xero_id": "b02a74e2-b87e-463e-a4f3-4584779dbddf",
-      "xero_tracking_option_id": "3873e833-17b6-4988-9f25-9c7f2308a3a5",
-      "crms_opportunity_id": null,
+      "ledger_account": 4700,
+      "uid_tracking_category": "SvepSLUkOiIGnUjcKvse",
       "crms_id": 372,
-      "zero_priced": null
+      "zero_priced": null,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "cd245e33-e37f-4ae1-bc49-5d2c7599fdeb",
@@ -192,15 +212,32 @@
       "quantity": 1,
       "uid_tax_class": "F1VqGu0m6SbWMVLgLoV4",
       "price": {
-        "base_cents": 35000,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 35000,
         "subtotal_discounted_cents": 35000,
         "discount": null,
         "taxes": [],
         "taxes_base": [],
-        "total_cents": 35000
+        "total_cents": 35000,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 35000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "32FiXcTNb7ubPW7Zd3Jv",
@@ -208,13 +245,17 @@
         "cd245e33-e37f-4ae1-bc49-5d2c7599fdeb",
         "KEjzPt7pI1hNgKtiZC8n"
       ],
-      "coa_revenue": 4100,
-      "tracking_category": "Trash & Cleanup",
-      "xero_id": "9ff310f2-78f3-438e-a0eb-1ea7a63e95f7",
-      "xero_tracking_option_id": "fadbf116-65b8-49f8-9006-8637f8afc60f",
-      "crms_opportunity_id": 1004,
+      "ledger_account": 4100,
+      "uid_tracking_category": "NL4IQCGf44kx1NaK2x9Y",
       "crms_id": 264,
-      "zero_priced": false
+      "zero_priced": false,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     }
   ],
   "totals": {

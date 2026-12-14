@@ -13,7 +13,7 @@
     {
       "uid": "V3hl7IoFE51tElz7c4fr",
       "number": 1012,
-      "status": "reserved",
+      "status": "committed",
       "subject": "Sample..",
       "organization": {
         "uid": "Omyms3GkmyIreWjSuh2K",
@@ -56,8 +56,7 @@
               "charge_windows": [
                 {
                   "start": "2026-08-30T09:00:00.000-05:00",
-                  "end": "2026-09-18T15:00:00.000-05:00",
-                  "days": 14
+                  "end": "2026-09-18T15:00:00.000-05:00"
                 }
               ]
             },
@@ -107,13 +106,17 @@
           "breakdown": {
             "damaged": 0,
             "lost": 0,
-            "out": 9,
-            "prepped": 0,
+            "held": 9,
+            "staged": 0,
             "quoted": 0,
-            "reserved": 99,
-            "returned": 0,
+            "committed": 99,
+            "ended": 0,
             "cleaning": 0,
-            "maintenance": 0
+            "maintenance": 0,
+            "transit_to_holder": 0,
+            "transit_to_owner": 0,
+            "lost_unrecovered": 0,
+            "damaged_settled": 0
           },
           "bookings": [
             {
@@ -121,19 +124,23 @@
               "uid_product": "rs79zkY2jR4u4Qxz7m5J",
               "name": "Drapes Backpack",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 1,
-                "returned": 0,
+                "committed": 1,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -142,19 +149,23 @@
               "uid_product": "xhQzPn5BK4RpFqGt5E0n",
               "name": "Satin Blackout Drape (7' x 7')",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 7,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 7,
-                "returned": 0,
+                "committed": 7,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -163,19 +174,23 @@
               "uid_product": "NuqYcaDMcLf1KzAV0Zes",
               "name": "Pipes Case",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 1,
-                "returned": 0,
+                "committed": 1,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -184,19 +199,23 @@
               "uid_product": "2o1qO9KcNfURAvaP561z",
               "name": "4' LED Light Bar",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 1,
-                "returned": 0,
+                "committed": 1,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -205,19 +224,23 @@
               "uid_product": "pHoO6dCp4yXD9eF8XdBY",
               "name": "4' T5 Power Cable",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 1,
-                "returned": 0,
+                "committed": 1,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -226,19 +249,23 @@
               "uid_product": "dPbWIZ86rFFPzN5pdPIO",
               "name": "4' T5 Interconnect Cable",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 1,
-                "returned": 0,
+                "committed": 1,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -247,19 +274,23 @@
               "uid_product": "fZfNhvAjk5pmW5fvxxcp",
               "name": "7' Upright",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 6,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 6,
-                "returned": 0,
+                "committed": 6,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -268,19 +299,23 @@
               "uid_product": "sFJ30x4TiQAosxxsDgpx",
               "name": "Cross Bar (4'-7')",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 7,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 7,
-                "returned": 0,
+                "committed": 7,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -289,19 +324,23 @@
               "uid_product": "ePJgrlQYm5AEoKUpVcYz",
               "name": "25' Extension Cord",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 1,
-                "returned": 0,
+                "committed": 1,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -310,19 +349,23 @@
               "uid_product": "OF6HH7Hewyd8XJtMZfWF",
               "name": "Bases Case",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 1,
-                "returned": 0,
+                "committed": 1,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -331,19 +374,23 @@
               "uid_product": "8EtxDI4RzsHHt8Kbg33w",
               "name": "Cross Base",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 6,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 6,
-                "returned": 0,
+                "committed": 6,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -352,19 +399,23 @@
               "uid_product": "tKNcDw2gsBp8UTCwQgXd",
               "name": "Short Director Chair",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 3,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 1,
-                "prepped": 0,
+                "held": 1,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 2,
-                "returned": 0,
+                "committed": 2,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -373,19 +424,23 @@
               "uid_product": "JXDGN5GLKuPMwmj7R6Ra",
               "name": "Folding Rack",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 2,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 2,
-                "returned": 0,
+                "committed": 2,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -394,19 +449,23 @@
               "uid_product": "pDW2F8ozBcwKQALfeq2K",
               "name": "Combo Hanger",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 60,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 60,
-                "returned": 0,
+                "committed": 60,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -415,19 +474,23 @@
               "uid_product": "DoeafqvQ7F7nWIOw6Xhr",
               "name": "Hanger Stacker",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 2,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 0,
-                "prepped": 0,
+                "held": 0,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 2,
-                "returned": 0,
+                "committed": 2,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -436,19 +499,23 @@
               "uid_product": "9e05fDrFWdLxv1g6kO08",
               "name": "Makeup Mirror (18\" White)",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 3,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 3,
-                "prepped": 0,
+                "held": 3,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -457,19 +524,23 @@
               "uid_product": "CaWTUrRVadAs6IJUjqzF",
               "name": "4' Folding Table (Adjustable Height)",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 2,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 2,
-                "prepped": 0,
+                "held": 2,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -478,19 +549,23 @@
               "uid_product": "YyBaHYXVZofngOqtw2Lk",
               "name": "Tall Director Chair",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 1,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 1,
-                "prepped": 0,
+                "held": 1,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             },
@@ -499,19 +574,23 @@
               "uid_product": "kETzgYqCmiCLZvjwBfpE",
               "name": "3 ' x 5' Floor Mat",
               "type": "rental",
-              "status": "reserved",
+              "status": "committed",
               "quantity": 2,
               "shortage": 0,
               "breakdown": {
                 "damaged": 0,
                 "lost": 0,
-                "out": 2,
-                "prepped": 0,
+                "held": 2,
+                "staged": 0,
                 "quoted": 0,
-                "reserved": 0,
-                "returned": 0,
+                "committed": 0,
+                "ended": 0,
                 "cleaning": 0,
-                "maintenance": 0
+                "maintenance": 0,
+                "transit_to_holder": 0,
+                "transit_to_owner": 0,
+                "lost_unrecovered": 0,
+                "damaged_settled": 0
               },
               "stores": []
             }
@@ -547,7 +626,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": null,
               "owner_path": null
@@ -569,7 +652,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:rs79zkY2jR4u4Qxz7m5J:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -592,7 +679,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 7
+                "quantity_ordered": 7,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:xhQzPn5BK4RpFqGt5E0n:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -614,7 +705,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:NuqYcaDMcLf1KzAV0Zes:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -637,7 +732,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:2o1qO9KcNfURAvaP561z:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -661,7 +760,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:pHoO6dCp4yXD9eF8XdBY:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -685,7 +788,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:dPbWIZ86rFFPzN5pdPIO:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -708,7 +815,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 6
+                "quantity_ordered": 6,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:fZfNhvAjk5pmW5fvxxcp:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -731,7 +842,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 7
+                "quantity_ordered": 7,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:sFJ30x4TiQAosxxsDgpx:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -753,7 +868,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:ePJgrlQYm5AEoKUpVcYz:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -775,7 +894,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:OF6HH7Hewyd8XJtMZfWF:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -798,7 +921,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": true,
-                "quantity_ordered": 6
+                "quantity_ordered": 6,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:8EtxDI4RzsHHt8Kbg33w:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -820,7 +947,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 2
+                "quantity_ordered": 2,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:tKNcDw2gsBp8UTCwQgXd:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": [
@@ -846,7 +977,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 2
+                "quantity_ordered": 2,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:JXDGN5GLKuPMwmj7R6Ra:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -868,7 +1003,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 2
+                "quantity_ordered": 2,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": null,
               "owner_path": null
@@ -891,7 +1030,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 60
+                "quantity_ordered": 60,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:pDW2F8ozBcwKQALfeq2K:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -914,7 +1057,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 2
+                "quantity_ordered": 2,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:DoeafqvQ7F7nWIOw6Xhr:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -949,7 +1096,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 3
+                "quantity_ordered": 3,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:9e05fDrFWdLxv1g6kO08:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -970,7 +1121,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 2
+                "quantity_ordered": 2,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:CaWTUrRVadAs6IJUjqzF:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -991,7 +1146,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:YyBaHYXVZofngOqtw2Lk:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -1012,7 +1171,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 1
+                "quantity_ordered": 1,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:tKNcDw2gsBp8UTCwQgXd:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null
@@ -1047,7 +1210,11 @@
                 "order_number": 1012,
                 "uid_order": "V3hl7IoFE51tElz7c4fr",
                 "zero_priced": null,
-                "quantity_ordered": 2
+                "quantity_ordered": 2,
+                "quantity_per_parent": null,
+                "substituted_for": [],
+                "exchanged_for": [],
+                "billing_lines": []
               },
               "uid_booking": "V3hl7IoFE51tElz7c4fr:kETzgYqCmiCLZvjwBfpE:b8036e25-5b04-4460-902b-20bc5b379b8d",
               "owner_path": null

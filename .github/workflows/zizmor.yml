@@ -1,0 +1,59 @@
+# Workflow security lint (actions-supply-chain Phase B6).
+#
+# Runs only when something under .github/ changes, on both arms: `pull_request`
+# catches Renovate's action bumps, which the lint workflows' path filters may miss;
+# `push: main` catches anything merged without a PR run. NOT a required check (keep it advisory).
+#
+# ONLINE (GH_TOKEN): offline mode drops the impostor-commit, ref-confusion and
+# known-vulnerable-actions audits. Config: .github/zizmor.yml, which requires
+# every workflow to be listed in actions.lock (api-cloudrun#1487).
+name: zizmor
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/**']
+  pull_request:
+    paths: ['.github/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zizmor-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # Pinned: 1.33.0 is the first release that reads workflow lockfiles.
+      - name: Install zizmor
+        run: pipx install zizmor==1.33.1
+
+      - name: Lint workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: zizmor --no-progress .github/workflows
+
+  # Every `uses:` matches its entry in actions.lock. After editing a `uses:`,
+  # run `gh actions-lock` and commit the lockfile with the change. NOT a
+  # required check (keep it advisory).
+  verify-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install gh-actions-lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+
+      - name: Verify the lockfile
+        run: gh actions-lock --verify-local

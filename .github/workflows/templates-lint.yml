@@ -1,6 +1,6 @@
 name: templates-lint
 
-# Six always-on guards on every PR.
+# Seven always-on guards on every PR (3c, render config, joined 2026-10-21).
 #
 # 0. LOCKFILE SYNC (scripts/check-lockfile-sync.ts) — do deno.json and deno.lock
 #    still agree about what is DIRECTLY wanted? Numbered 0 because its POSITION
@@ -122,12 +122,13 @@ jobs:
   templates-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           # Needed for `git merge-base origin/<base> HEAD` in the blame step.
           # `visual-diff.yml` already checks out this way for the same reason.
           fetch-depth: 0
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@v2.0.5
         with:
           deno-version: v2.x
 
@@ -164,9 +165,11 @@ jobs:
         # `!cancelled()` too: a failed lockfile guard must not skip this, or
         # the scoped guards below would run UNSCOPED and over-blame the PR.
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
           set -euo pipefail
-          BASE_SHA=$(git merge-base "origin/${{ github.base_ref }}" HEAD)
+          BASE_SHA=$(git merge-base "origin/$BASE_REF" HEAD)
           git diff --name-only "$BASE_SHA" HEAD > /tmp/changed-files.txt
           echo "Changed files:"; cat /tmp/changed-files.txt
 
@@ -237,14 +240,29 @@ jobs:
       # positive finding, which is a fact about the PR's own content.
       - name: Lint deployed enums
         if: ${{ !cancelled() }}
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
         run: |
           if [ -f /tmp/changed-files.txt ]; then
             deno task lint:deployed-enums \
-              --base="${{ github.base_ref || 'main' }}" \
+              --base="$BASE_REF" \
               --blame-changed-files=/tmp/changed-files.txt
           else
-            deno task lint:deployed-enums --base="${{ github.base_ref || 'main' }}"
+            deno task lint:deployed-enums --base="$BASE_REF"
           fi
+
+      # 3c. RENDER CONFIG — every `it.doc.<path>` in a sidecar's
+      #     `render.filename` resolves against the family's collection_source
+      #     (scripts/lint-render-config.ts, templates#291). The filename is Eta
+      #     inside JSON: no other guard reads it as code, and `visual-diff`
+      #     cannot see it because it is not on the page.
+      #
+      #     ⚠️ Not blame-scoped, on the #187 reasoning: a core pin bump that
+      #     deletes a field touches no sidecar, so a scoped run would pass the
+      #     one PR that broke it. Fails CLOSED on an access it cannot read.
+      - name: Lint render config
+        if: ${{ !cancelled() }}
+        run: deno task lint:render-config
 
       # 5. CAPTURE FLOOR — see the workflow header.
       #
