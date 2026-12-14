@@ -109,7 +109,7 @@ const { u, destinations, addressColumnCount, hasCollection, deliverySpan, return
     };
     const contactLine = (ep) => {
       if (!ep || !ep.contact) return "";
-      const phone = ep.contact.phones && ep.contact.phones.length > 0 ? ep.contact.phones[0] : null;
+      const phone = ep.contact.phones && ep.contact.phones.length > 0 ? it.phone.formatPhone(ep.contact.phones[0]) : null;
       return [ep.contact.name, phone].filter(Boolean).join(' · ');
     };
     %>
