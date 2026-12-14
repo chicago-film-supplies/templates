@@ -20,8 +20,7 @@
   },
   "subject": "Sample text.",
   "reference": null,
-  "notes": null,
-  "organization": {
+  "counterparty": {
     "uid": "ZAgM37O3iBFP08cuxEqL",
     "path": [
       {
@@ -49,7 +48,7 @@
   },
   "destinations": [
     {
-      "uid_order": "sfL6ZP7xDs1XxFHNvaHO",
+      "uid_source": "sfL6ZP7xDs1XxFHNvaHO",
       "uid": "32987d7e-06c7-482a-bdf0-37097699b071",
       "dates": {
         "delivery_start": "2023-04-13T09:00:00.000-05:00",
@@ -76,8 +75,7 @@
         "charge_windows": [
           {
             "start": "2023-04-13T09:00:00.000-05:00",
-            "end": "2023-04-16T17:00:00.000-05:00",
-            "days": 2
+            "end": "2023-04-16T17:00:00.000-05:00"
           }
         ]
       },
@@ -140,7 +138,8 @@
         "sfL6ZP7xDs1XxFHNvaHO",
         "32987d7e-06c7-482a-bdf0-37097699b071"
       ],
-      "description": ""
+      "description": "",
+      "path_extension_for": null
     },
     {
       "uid": "Jmv76gorwoLmSOmXwxh5",
@@ -150,9 +149,6 @@
       "quantity": 1,
       "uid_tax_class": "Y1kxMxz7xC899ncCIMQH",
       "price": {
-        "base_cents": 39900,
-        "chargeable_days": null,
-        "formula": "five_day_week",
         "subtotal_cents": 39900,
         "subtotal_discounted_cents": 39900,
         "discount": null,
@@ -165,20 +161,44 @@
             "amount_cents": 4090
           }
         ],
-        "total_cents": 43990
+        "total_cents": 43990,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 39900
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "sfL6ZP7xDs1XxFHNvaHO",
         "32987d7e-06c7-482a-bdf0-37097699b071",
         "Jmv76gorwoLmSOmXwxh5"
       ],
-      "coa_revenue": 4210,
-      "tracking_category": "Replacements",
-      "xero_id": "12aeb68b-d76d-4c46-9c27-92082c9b1d60",
-      "xero_tracking_option_id": "693879f2-c73d-4936-a47c-5abe53f0526e",
-      "crms_opportunity_id": 63,
+      "ledger_account": 4210,
+      "uid_tracking_category": "5FoOYkx0IG9uiM9KTazl",
       "crms_id": 209,
-      "zero_priced": null
+      "zero_priced": null,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "6ccb1633-1ced-44c4-ae04-534f0fe7ed98",

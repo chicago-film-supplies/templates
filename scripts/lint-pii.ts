@@ -18,12 +18,13 @@
  *   - email addresses whose domain is NOT chicagofilmsupplies.com
  *   - US phone-number patterns: (312) 555-1212 / 312-555-1212 /
  *     312.555.1212 / +1 312 555 1212 / 3125551212
+ *   - any number in E.164 (+13125551212, +442079460958), the one stored form
  */
 import { annotateError } from "./_annotate.ts";
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const PHONE =
-  /(?:\+?1[\s.-]?)?(?:\(\d{3}\)[\s.-]?|\d{3}[\s.-])\d{3}[\s.-]?\d{4}|\b\d{10}\b/g;
+  /\+[1-9]\d{7,14}\b|(?:\+?1[\s.-]?)?(?:\(\d{3}\)[\s.-]?|\d{3}[\s.-])\d{3}[\s.-]?\d{4}|\b\d{10}\b/g;
 const ALLOWED_EMAIL_DOMAIN = "chicagofilmsupplies.com";
 // CFS's own business contact is a legitimate hardcoded constant (it's
 // the supplier's number, not customer PII). Allowlist its digits so

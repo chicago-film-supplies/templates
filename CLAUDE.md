@@ -143,6 +143,10 @@ A `render.footer`/`render.header` partial is its OWN document in an isolated Chr
 
 **Authoring reference:** the `cfs-template-authoring` skill (plugin `cfs-skills@cfs`, auto-installed via `.claude/settings.json`) is the canonical deep reference — render context (`it.*`), sidecar schema, overlay semantics, order data shape, price fields, fixtures/goldens. Consult it before writing template content. The pipeline side (lifecycle, publish invariants, golden gate, RBAC) is `api-cloudrun/.claude/skills/templates/SKILL.md`.
 
+## Workflows are locked
+
+After adding a workflow or editing a `uses:` line, run `gh actions-lock` (once: `gh extension install github/gh-actions-lock`) and commit `.github/workflows/actions.lock` with it. GitHub refuses a workflow the lockfile does not list. Full reference: § *GitHub Actions: lockfiles and pins* in api-cloudrun's `infra-releases` skill.
+
 ## Repo layout (sidecar + convention)
 
 ```
@@ -192,7 +196,7 @@ The sidecar's `render` block (`margin_*`, `filename` as an Eta string, `footer`/
 
 ## Template context (summary)
 
-**Always on:** `it.doc` (the **source** document — a template never reads its target, it produces it), `it.version`, `it.params` (the sidecar's declared `params[]`, resolved through core's `resolveRenderParams` against the fixture's own declared `params` — so previewing a fixture shows the state its GOLDEN was taken at, with no flag; `--param <key>=true` overrides on top of that to see any other state), `it.now` (frozen render timestamp — never `new Date()`), `it.holidays` (CFS holiday ISO dates `YYYY-MM-DD[]`, live snapshot — feeds the `it.dates.*` holiday helpers, which throw if omitted; absent in layouts), `it.logo`, `it.dateFns` (date-fns v4), `it.tz` (`@date-fns/tz`), `it.money` (`@cfs/core/utils/money`), `it.dates` (`@cfs/core/utils/dates`), `it.icons` (`@cfs/core/utils/icons`).
+**Always on:** `it.doc` (the **source** document — a template never reads its target, it produces it), `it.version`, `it.params` (the sidecar's declared `params[]`, resolved through core's `resolveRenderParams` against the fixture's own declared `params` — so previewing a fixture shows the state its GOLDEN was taken at, with no flag; `--param <key>=true` overrides on top of that to see any other state), `it.now` (frozen render timestamp — never `new Date()`), `it.holidays` (CFS holiday ISO dates `YYYY-MM-DD[]`, live snapshot — feeds the `it.dates.*` holiday helpers, which throw if omitted; absent in layouts), `it.logo`, `it.dateFns` (date-fns v4), `it.tz` (`@date-fns/tz`), `it.money` (`@cfs/core/utils/money`), `it.dates` (`@cfs/core/utils/dates`), `it.icons` (`@cfs/core/utils/icons`), `it.phone` (`@cfs/core/utils/phone`: a stored phone is E.164, so print every one through `it.phone.formatPhone`).
 
 ⚠️ **`it.currency` is gone.** Phase 11 Phase E withdrew currency.js from the render context entirely, `money-lint.yml`'s budget is **zero**, and `quote.eta` has no remaining call sites — so any `it.currency` reference now fails CI *and* would throw at render. Use `it.money.formatCents(doc.total_cents)`.
 
@@ -389,7 +393,7 @@ form, a missing `@`, or a computed name — naming the near match.
 
 `it.icons.svg(name, opts)` returns **inline SVG** for any lucide icon; `it.icons.has(name)` gates a data-driven name. Emit raw — `<%~ it.icons.svg("truck") %>`, not `<%= %>`.
 
-Inline is the only shape available, not a preference: both render paths set Gotenberg's `failOnResourceLoadingFailed=true`, and header/footer partials render in an isolated Chromium frame that loads **no** external resources at all. An icon font, a CDN sprite and an `<img src>` each fail the whole document. Never paste raw `<svg>` into an `.eta` instead — besides the duplication, a self-closing `/>` next to a money-named identifier is a plausible false positive for `money-lint.yml`'s Rule 3.
+Inline is the only shape available, not a preference: Gotenberg's Chromium refuses every network fetch (`api-cloudrun/gotenberg/Dockerfile`, api-cloudrun#1554), and header/footer partials render in an isolated Chromium frame that loads **no** external resources at all. An icon font, a CDN sprite or an `<img src>` renders **missing**, silently. It does not fail the document, despite `failOnResourceLoadingFailed=true`: a refused fetch is not a load error, so nothing goes red and the golden is the only thing that would show it. Never paste raw `<svg>` into an `.eta` instead — besides the duplication, a self-closing `/>` next to a money-named identifier is a plausible false positive for `money-lint.yml`'s Rule 3.
 
 An unknown name **throws** (listing near matches) rather than rendering nothing — a blank icon is invisible in a PDF and would ship.
 
@@ -808,7 +812,7 @@ A `sed` over the version string cannot miss a subpath; a remembered list can, an
 
 The `minimumDependencyAge` exclusion for `jsr:@cfs/core` at the top of `deno.json` is load-bearing, not a convenience: Deno 2.9 refuses any package version younger than 24h, so without it `deno install` here fails outright for a full day after every core publish. The exclusion names that one first-party package and leaves the 24h supply-chain delay in force for everything else.
 
-**If a freshly published beta looks missing, suspect the JSR CDN before the publish** — the registry's `https://jsr.io/@cfs/core/meta.json` endpoint has served stale for 6+ hours (workspace CLAUDE.md §2a). Compare it against a cache-busted `?cb=1` fetch.
+**If a freshly published beta looks missing, suspect the JSR CDN before the publish** — the registry's `https://jsr.io/@cfs/core/meta.json` endpoint has served stale for 6+ hours (the `cfs-release-order` skill, § Step 2a). Compare it against a cache-busted `?cb=1` fetch.
 
 ## LLM Reference Docs
 

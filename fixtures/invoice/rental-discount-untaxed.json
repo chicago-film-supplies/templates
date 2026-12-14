@@ -21,8 +21,7 @@
   },
   "subject": "Sample..",
   "reference": null,
-  "notes": null,
-  "organization": {
+  "counterparty": {
     "uid": "cVuEztNV5MWduSJA6pP9",
     "path": [
       {
@@ -50,7 +49,7 @@
   },
   "destinations": [
     {
-      "uid_order": "3tiOW5c2wAl3W94FmfjV",
+      "uid_source": "3tiOW5c2wAl3W94FmfjV",
       "uid": "1c4aacb0-4ce6-4e50-83aa-27195e254325",
       "dates": {
         "delivery_start": "2025-07-09T12:30:00.000-05:00",
@@ -77,8 +76,7 @@
         "charge_windows": [
           {
             "start": "2025-07-09T12:30:00.000-05:00",
-            "end": "2025-07-14T15:00:00.000-05:00",
-            "days": 4
+            "end": "2025-07-14T15:00:00.000-05:00"
           }
         ]
       },
@@ -141,7 +139,8 @@
         "3tiOW5c2wAl3W94FmfjV",
         "1c4aacb0-4ce6-4e50-83aa-27195e254325"
       ],
-      "description": ""
+      "description": "",
+      "path_extension_for": null
     },
     {
       "uid": "74e91021-4b4c-4539-b082-4f5430098b4b",
@@ -162,9 +161,6 @@
       "quantity": 1,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 6000,
-        "chargeable_days": 4,
-        "formula": "five_day_week",
         "subtotal_cents": 6000,
         "subtotal_discounted_cents": 4800,
         "discount": {
@@ -181,7 +177,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 4800
+        "total_cents": 4800,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 6000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "3tiOW5c2wAl3W94FmfjV",
@@ -189,13 +205,17 @@
         "74e91021-4b4c-4539-b082-4f5430098b4b",
         "J7svp77V0tLx6xBaKRBx"
       ],
-      "coa_revenue": 4000,
-      "tracking_category": "Tents",
-      "xero_id": "3f670cfc-09da-421c-82d7-305ca4512b2c",
-      "xero_tracking_option_id": "396179f5-d2d2-46cc-9ff3-69a8785febe0",
-      "crms_opportunity_id": 609,
+      "ledger_account": 4000,
+      "uid_tracking_category": "wbK9sa4AeIPG50BGtzIe",
       "crms_id": 139,
-      "zero_priced": false
+      "zero_priced": false,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "3kzv0sanOljc25psMVkU",
@@ -205,9 +225,6 @@
       "quantity": 4,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 0,
-        "chargeable_days": 4,
-        "formula": "five_day_week",
         "subtotal_cents": 0,
         "subtotal_discounted_cents": 0,
         "discount": null,
@@ -220,7 +237,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 0
+        "total_cents": 0,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 0
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "3tiOW5c2wAl3W94FmfjV",
@@ -229,13 +266,17 @@
         "J7svp77V0tLx6xBaKRBx",
         "3kzv0sanOljc25psMVkU"
       ],
-      "coa_revenue": 4000,
-      "tracking_category": "Tents",
-      "xero_id": "9e140072-d913-4478-a0a9-616c16f90b05",
-      "xero_tracking_option_id": "396179f5-d2d2-46cc-9ff3-69a8785febe0",
-      "crms_opportunity_id": 609,
+      "ledger_account": 4000,
+      "uid_tracking_category": "wbK9sa4AeIPG50BGtzIe",
       "crms_id": 473,
-      "zero_priced": true
+      "zero_priced": true,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     },
     {
       "uid": "Wnj0LODXW6zCYRmnJoxQ",
@@ -245,9 +286,6 @@
       "quantity": 4,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 0,
-        "chargeable_days": 4,
-        "formula": "five_day_week",
         "subtotal_cents": 0,
         "subtotal_discounted_cents": 0,
         "discount": null,
@@ -260,7 +298,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 0
+        "total_cents": 0,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 0
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "path": [
         "3tiOW5c2wAl3W94FmfjV",
@@ -269,13 +327,17 @@
         "J7svp77V0tLx6xBaKRBx",
         "Wnj0LODXW6zCYRmnJoxQ"
       ],
-      "coa_revenue": 4000,
-      "tracking_category": "Tents",
-      "xero_id": "64a79c7c-db51-49ba-a988-a44dfe5b216d",
-      "xero_tracking_option_id": "396179f5-d2d2-46cc-9ff3-69a8785febe0",
-      "crms_opportunity_id": 609,
+      "ledger_account": 4000,
+      "uid_tracking_category": "wbK9sa4AeIPG50BGtzIe",
       "crms_id": 138,
-      "zero_priced": true
+      "zero_priced": true,
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "substituted_for": [],
+      "out_of_service": [],
+      "path_source_item": null,
+      "units_from": null,
+      "exchanged_for": []
     }
   ],
   "totals": {
@@ -286,7 +348,9 @@
     "transaction_fees": [],
     "total_cents": 4800,
     "amount_paid_cents": 4800,
-    "amount_due_cents": 0
+    "amount_due_cents": 0,
+    "amount_credited_cents": 0,
+    "amount_void_cents": 0
   },
   "xero_id": "3dee09b0-2410-4cc2-aa95-ff6cc7cf09dc",
   "pdf_versions": [],

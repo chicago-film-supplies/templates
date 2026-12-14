@@ -2,7 +2,7 @@
   "uid": "HPEOd2oOKdlNbExrPOgS",
   "number": 993,
   "status": "complete",
-  "organization": {
+  "counterparty": {
     "uid": "SiJSnxBysKnvnUqu35fj",
     "path": [
       {
@@ -57,8 +57,7 @@
         "charge_windows": [
           {
             "start": "2026-08-12T09:00:00.000-05:00",
-            "end": "2026-08-14T10:00:00.000-05:00",
-            "days": 3
+            "end": "2026-08-14T10:00:00.000-05:00"
           }
         ]
       },
@@ -131,10 +130,7 @@
       "quantity": 40,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 1000,
         "replacement_cents": 7000,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 40000,
         "subtotal_discounted_cents": 40000,
         "discount": null,
@@ -155,7 +151,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 46000
+        "total_cents": 46000,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 1000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -168,7 +184,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 408,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "29tXDTAcKA7cFJMOz4XN",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "lMxaFkdQPEn45jwGYc5J",
@@ -178,10 +198,7 @@
       "quantity": 1,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 6000,
         "replacement_cents": 0,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 6000,
         "subtotal_discounted_cents": 6000,
         "discount": null,
@@ -202,7 +219,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 6900
+        "total_cents": 6900,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 6000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "none",
       "order_number": 993,
@@ -216,7 +253,11 @@
       "inclusion_type": "default",
       "zero_priced": false,
       "crms_id": 509,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "bkJWgnFzhBt4oQbqSDSd",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "EIzqIswHEVKZvlW7w82E",
@@ -226,10 +267,7 @@
       "quantity": 2,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 0,
         "replacement_cents": 70000,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 0,
         "subtotal_discounted_cents": 0,
         "discount": null,
@@ -250,7 +288,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 0
+        "total_cents": 0,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 0
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -265,7 +323,11 @@
       "inclusion_type": "default",
       "zero_priced": true,
       "crms_id": 91,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "bkJWgnFzhBt4oQbqSDSd",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "I9Ac4WCfjqPhYdwGcfxZ",
@@ -275,10 +337,7 @@
       "quantity": 2,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 0,
         "replacement_cents": 40000,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 0,
         "subtotal_discounted_cents": 0,
         "discount": null,
@@ -299,7 +358,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 0
+        "total_cents": 0,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 0
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -314,7 +393,11 @@
       "inclusion_type": "mandatory",
       "zero_priced": true,
       "crms_id": 508,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "bkJWgnFzhBt4oQbqSDSd",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "kETzgYqCmiCLZvjwBfpE",
@@ -324,10 +407,7 @@
       "quantity": 40,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 600,
         "replacement_cents": 3000,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 24000,
         "subtotal_discounted_cents": 24000,
         "discount": null,
@@ -348,7 +428,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 27600
+        "total_cents": 27600,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 600
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -361,7 +461,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 108,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "29tXDTAcKA7cFJMOz4XN",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "lMxaFkdQPEn45jwGYc5J",
@@ -371,10 +475,7 @@
       "quantity": 1,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 6000,
         "replacement_cents": 0,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 6000,
         "subtotal_discounted_cents": 6000,
         "discount": null,
@@ -395,7 +496,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 6900
+        "total_cents": 6900,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 6000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "none",
       "order_number": 993,
@@ -409,7 +530,11 @@
       "inclusion_type": "default",
       "zero_priced": false,
       "crms_id": 509,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "bkJWgnFzhBt4oQbqSDSd",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "WU65HeTi4HHMMk6JLkly",
@@ -419,10 +544,7 @@
       "quantity": 2,
       "uid_tax_class": "BvPzd2yRBcwBDjV7tSc7",
       "price": {
-        "base_cents": 8000,
         "replacement_cents": 0,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 16000,
         "subtotal_discounted_cents": 16000,
         "discount": null,
@@ -443,7 +565,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 17640
+        "total_cents": 17640,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 8000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -456,7 +598,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 407,
-      "coa_revenue": 4200
+      "ledger_account": 4200,
+      "uid_tracking_category": "29tXDTAcKA7cFJMOz4XN",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "aAtxeOzwGBYmkzlmsjTc",
@@ -466,10 +612,7 @@
       "quantity": 1,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 3000,
         "replacement_cents": 20000,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 3000,
         "subtotal_discounted_cents": 3000,
         "discount": null,
@@ -490,7 +633,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 3450
+        "total_cents": 3450,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 3000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -503,7 +666,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 119,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "29tXDTAcKA7cFJMOz4XN",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "nXrZlo5kGVMSqjkSWWaz",
@@ -513,10 +680,7 @@
       "quantity": 1,
       "uid_tax_class": "BvPzd2yRBcwBDjV7tSc7",
       "price": {
-        "base_cents": 13500,
         "replacement_cents": 0,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 13500,
         "subtotal_discounted_cents": 13500,
         "discount": null,
@@ -537,7 +701,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 14884
+        "total_cents": 14884,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 13500
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -550,7 +734,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 115,
-      "coa_revenue": 4200
+      "ledger_account": 4200,
+      "uid_tracking_category": "29tXDTAcKA7cFJMOz4XN",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "rYxQapfObjx5jhQbhZGw",
@@ -560,10 +748,7 @@
       "quantity": 6,
       "uid_tax_class": "BvPzd2yRBcwBDjV7tSc7",
       "price": {
-        "base_cents": 800,
         "replacement_cents": 0,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 4800,
         "subtotal_discounted_cents": 4800,
         "discount": null,
@@ -584,7 +769,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 5292
+        "total_cents": 5292,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 800
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -597,7 +802,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 67,
-      "coa_revenue": 4200
+      "ledger_account": 4200,
+      "uid_tracking_category": "miwRHRdNeWuxbDv59UQc",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "bw1VOxvwI21DI3MmYjZF",
@@ -607,10 +816,7 @@
       "quantity": 1,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 3000,
         "replacement_cents": 30000,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 3000,
         "subtotal_discounted_cents": 3000,
         "discount": null,
@@ -631,7 +837,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 3450
+        "total_cents": 3450,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 3000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -644,7 +870,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 438,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "bkJWgnFzhBt4oQbqSDSd",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "meT4g1Buy0xnufy1bGH2",
@@ -654,10 +884,7 @@
       "quantity": 1,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 6000,
         "replacement_cents": 30000,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 6000,
         "subtotal_discounted_cents": 6000,
         "discount": null,
@@ -678,7 +905,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 6900
+        "total_cents": 6900,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 6000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -691,7 +938,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 107,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "bkJWgnFzhBt4oQbqSDSd",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "eqOJlpjvKjSNxDrB3N8v",
@@ -701,10 +952,7 @@
       "quantity": 20,
       "uid_tax_class": "BvPzd2yRBcwBDjV7tSc7",
       "price": {
-        "base_cents": 1000,
         "replacement_cents": 0,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 20000,
         "subtotal_discounted_cents": 20000,
         "discount": null,
@@ -725,7 +973,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 22050
+        "total_cents": 22050,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 1000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -738,7 +1006,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 65,
-      "coa_revenue": 4200
+      "ledger_account": 4200,
+      "uid_tracking_category": "29tXDTAcKA7cFJMOz4XN",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "rYxQapfObjx5jhQbhZGw",
@@ -748,10 +1020,7 @@
       "quantity": 4,
       "uid_tax_class": "BvPzd2yRBcwBDjV7tSc7",
       "price": {
-        "base_cents": 800,
         "replacement_cents": 0,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 3200,
         "subtotal_discounted_cents": 3200,
         "discount": null,
@@ -772,7 +1041,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 3528
+        "total_cents": 3528,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 800
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -786,7 +1075,11 @@
       "inclusion_type": "default",
       "zero_priced": false,
       "crms_id": 67,
-      "coa_revenue": 4200
+      "ledger_account": 4200,
+      "uid_tracking_category": "miwRHRdNeWuxbDv59UQc",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "tE77BpWcOFsExoPKuDue",
@@ -796,10 +1089,7 @@
       "quantity": 1,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 10000,
         "replacement_cents": 160000,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 10000,
         "subtotal_discounted_cents": 0,
         "discount": {
@@ -824,7 +1114,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 0
+        "total_cents": 0,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 10000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "bulk",
       "order_number": 993,
@@ -837,7 +1147,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 526,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "bkJWgnFzhBt4oQbqSDSd",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "32242831-13d8-418c-b909-e7d9409f043d",
@@ -857,10 +1171,7 @@
       "quantity": 1,
       "uid_tax_class": "Y1kxMxz7xC899ncCIMQH",
       "price": {
-        "base_cents": 7000,
         "replacement_cents": 0,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 7000,
         "subtotal_discounted_cents": 7000,
         "discount": null,
@@ -881,7 +1192,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 7718
+        "total_cents": 7718,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 7000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "none",
       "order_number": 993,
@@ -894,7 +1225,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 409,
-      "coa_revenue": 4210
+      "ledger_account": 4210,
+      "uid_tracking_category": "5FoOYkx0IG9uiM9KTazl",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "c881b39f-42b6-4054-96cf-cafa23e41bc9",
@@ -914,16 +1249,33 @@
       "quantity": 2,
       "uid_tax_class": "F1VqGu0m6SbWMVLgLoV4",
       "price": {
-        "base_cents": 25000,
         "replacement_cents": 0,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 50000,
         "subtotal_discounted_cents": 50000,
         "discount": null,
         "taxes": [],
         "taxes_base": [],
-        "total_cents": 50000
+        "total_cents": 50000,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 25000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "none",
       "order_number": 993,
@@ -936,7 +1288,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 30,
-      "coa_revenue": 4100
+      "ledger_account": 4100,
+      "uid_tracking_category": "5LOJjsqE2Zvzqt4My4mP",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     },
     {
       "uid": "Xgio2ZPsF3SyxtwJjkwD",
@@ -946,16 +1302,33 @@
       "quantity": 2,
       "uid_tax_class": "F1VqGu0m6SbWMVLgLoV4",
       "price": {
-        "base_cents": 25000,
         "replacement_cents": 0,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 50000,
         "subtotal_discounted_cents": 50000,
         "discount": null,
         "taxes": [],
         "taxes_base": [],
-        "total_cents": 50000
+        "total_cents": 50000,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 25000
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "none",
       "order_number": 993,
@@ -968,7 +1341,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 464,
-      "coa_revenue": 4110
+      "ledger_account": 4110,
+      "uid_tracking_category": "5LOJjsqE2Zvzqt4My4mP",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     }
   ],
   "totals": {
@@ -1005,6 +1382,8 @@
   "query_by_invoices": [
     "ssoVD9acC0qjyS3xai8m"
   ],
+  "credit_notes": [],
+  "query_by_credit_notes": [],
   "query_by_items": [
     "d5w9h96wJYvSPTDX3niD",
     "lMxaFkdQPEn45jwGYc5J",
@@ -1029,14 +1408,18 @@
   ],
   "bookings_breakdown": {
     "quoted": 0,
-    "reserved": 0,
-    "prepped": 0,
-    "out": 33,
-    "returned": 88,
+    "committed": 0,
+    "staged": 0,
+    "held": 33,
+    "ended": 88,
     "lost": 0,
     "damaged": 0,
     "cleaning": 0,
-    "maintenance": 0
+    "maintenance": 0,
+    "transit_to_holder": 0,
+    "transit_to_owner": 0,
+    "lost_unrecovered": 0,
+    "damaged_settled": 0
   },
   "crms_id": 1020,
   "crms_status": "Open",

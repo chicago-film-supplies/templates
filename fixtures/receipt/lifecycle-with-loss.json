@@ -2,7 +2,7 @@
   "uuid_session": "83bf4176-a4d2-8646-8b1d-5652cf3b5d1c",
   "date": "2026-07-08T20:54:59.535-05:00",
   "types": [
-    "prep",
+    "stage",
     "check_out",
     "check_in",
     "mark_lost"
@@ -38,7 +38,7 @@
     {
       "uid": "83bf4176-a4d2-8646-8b1d-5652cf3b5d1c|prep|ToeejCKTYMIO3EiqI5fB:kETzgYqCmiCLZvjwBfpE:10b97f63-216c-4f8f-a8a8-7fad040ed301",
       "number": 877,
-      "type": "prep",
+      "type": "stage",
       "quantity": 30,
       "uid_product": "kETzgYqCmiCLZvjwBfpE",
       "name": "3 ' x 5' Floor Mat",
@@ -46,8 +46,8 @@
       "uid_order": "ToeejCKTYMIO3EiqI5fB",
       "order_number": 893,
       "custody": {
-        "from": "reserved",
-        "to": "prepped"
+        "from": "committed",
+        "to": "staged"
       },
       "owner_path": [
         "10b97f63-216c-4f8f-a8a8-7fad040ed301",
@@ -68,8 +68,8 @@
       "uid_order": "ToeejCKTYMIO3EiqI5fB",
       "order_number": 893,
       "custody": {
-        "from": "prepped",
-        "to": "out"
+        "from": "staged",
+        "to": "held"
       },
       "owner_path": [
         "10b97f63-216c-4f8f-a8a8-7fad040ed301",
@@ -104,8 +104,8 @@
       "uid_order": "ToeejCKTYMIO3EiqI5fB",
       "order_number": 893,
       "custody": {
-        "from": "out",
-        "to": "returned"
+        "from": "held",
+        "to": "ended"
       },
       "owner_path": [
         "10b97f63-216c-4f8f-a8a8-7fad040ed301",
@@ -140,7 +140,7 @@
       "uid_order": "ToeejCKTYMIO3EiqI5fB",
       "order_number": 893,
       "custody": {
-        "from": "out",
+        "from": "held",
         "to": "lost"
       },
       "owner_path": [

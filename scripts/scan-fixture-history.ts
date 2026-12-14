@@ -99,7 +99,8 @@ const RETIRED_POSTCODE = /^6\d{4}$/;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const PHONE = /(?:\+?1[\s.-]?)?(?:\(\d{3}\)[\s.-]?|\d{3}[\s.-])\d{3}[\s.-]?\d{4}|\b\d{10}\b/g;
+// A US number however it is separated, or any number in E.164, which has no separators.
+const PHONE = /\+[1-9]\d{7,14}\b|(?:\+?1[\s.-]?)?(?:\(\d{3}\)[\s.-]?|\d{3}[\s.-])\d{3}[\s.-]?\d{4}|\b\d{10}\b/g;
 const ALLOWED_EMAIL_DOMAIN = "chicagofilmsupplies.com";
 const CFS_PHONE_DIGITS = "3128183008";
 
@@ -114,7 +115,8 @@ function isMaskShaped(v: string): boolean {
   if (new RegExp(`^masked_[0-9a-f]{4}@${MASKED_EMAIL_DOMAIN.replace(/\./g, "\\.")}$`).test(v)) {
     return true;
   }
-  if (/^\(\d{3}\) 555-01\d{2}$/.test(v)) return true;
+  // Phones were masked as `(NNN) 555-01NN` until they had one stored format, E.164.
+  if (/^(?:\+1\d{3}55501\d{2}|\(\d{3}\) 555-01\d{2})$/.test(v)) return true;
   if (isMaskedStreetLine(v)) return true;
   // 🔴 **The COMPOSED `address.full` form, whose segment 0 is that same masked
   // street line.** Measured 2026-09-07 over 164 blobs: without this arm, 33 of

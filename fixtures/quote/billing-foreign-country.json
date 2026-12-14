@@ -2,7 +2,7 @@
   "uid": "5JMEDhSe2EKaGONN5fz7",
   "number": 458,
   "status": "complete",
-  "organization": {
+  "counterparty": {
     "uid": "WzIFDsAPL5jPC0jDoWoM",
     "path": [
       {
@@ -67,8 +67,7 @@
         "charge_windows": [
           {
             "start": "2025-05-05T09:00:00.000-05:00",
-            "end": "2025-05-07T15:00:00.000-05:00",
-            "days": 3
+            "end": "2025-05-07T15:00:00.000-05:00"
           }
         ]
       },
@@ -141,10 +140,7 @@
       "quantity": 2,
       "uid_tax_class": "GHDaH9QMXPydPtLwOcGY",
       "price": {
-        "base_cents": 7500,
         "replacement_cents": 40000,
-        "chargeable_days": 3,
-        "formula": "five_day_week",
         "subtotal_cents": 15000,
         "subtotal_discounted_cents": 15000,
         "discount": null,
@@ -165,7 +161,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 17250
+        "total_cents": 17250,
+        "price_formula": {
+          "uid": "FiveDayWeekPriceForm",
+          "name": "Five-day week",
+          "basis": "time"
+        },
+        "rates": [
+          {
+            "rate_key": "week",
+            "amount_cents": 7500
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "week",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "none",
       "order_number": 458,
@@ -178,7 +194,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 47,
-      "coa_revenue": 4000
+      "ledger_account": 4000,
+      "uid_tracking_category": "aXj4X9v9j5GDTIbFdVHU",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     }
   ],
   "totals": {
@@ -208,6 +228,8 @@
   "query_by_invoices": [
     "5yjXQtdjr1W3fd7LXBDZ"
   ],
+  "credit_notes": [],
+  "query_by_credit_notes": [],
   "query_by_items": [
     "NNWxwXXtrIgNNwHOM3Pn"
   ],
@@ -218,14 +240,18 @@
   ],
   "bookings_breakdown": {
     "quoted": 0,
-    "reserved": 0,
-    "prepped": 0,
-    "out": 0,
-    "returned": 0,
+    "committed": 0,
+    "staged": 0,
+    "held": 0,
+    "ended": 0,
     "lost": 0,
     "damaged": 0,
     "cleaning": 0,
-    "maintenance": 0
+    "maintenance": 0,
+    "transit_to_holder": 0,
+    "transit_to_owner": 0,
+    "lost_unrecovered": 0,
+    "damaged_settled": 0
   },
   "crms_id": 483,
   "crms_status": "Completed",

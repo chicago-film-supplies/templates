@@ -67,13 +67,14 @@ jobs:
   money-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           # Needed for `git merge-base origin/<base> HEAD` in the blame step
           # below. `visual-diff.yml` already checks out this way for the same
           # reason; `templates-lint.yml` does now too.
           fetch-depth: 0
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@v2.0.5
         with:
           deno-version: v2.x
 
@@ -90,9 +91,11 @@ jobs:
       # on PRs, unscoped on `main`, is the split that keeps both properties.
       - name: Compute blame scope (PRs only)
         if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
           set -euo pipefail
-          BASE_SHA=$(git merge-base "origin/${{ github.base_ref }}" HEAD)
+          BASE_SHA=$(git merge-base "origin/$BASE_REF" HEAD)
           git diff --name-only "$BASE_SHA" HEAD > /tmp/changed-files.txt
           echo "Changed files:"; cat /tmp/changed-files.txt
 
@@ -111,8 +114,10 @@ jobs:
   money-lint-ratchet:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: denoland/setup-deno@v2
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2.0.5
         with:
           deno-version: v2.x
       - name: Check the money budgets against the code

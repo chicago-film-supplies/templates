@@ -1,8 +1,8 @@
 {
   "uid": "VtLsq1lLaM4bRvU2QxlO",
   "number": 976,
-  "status": "reserved",
-  "organization": {
+  "status": "committed",
+  "counterparty": {
     "uid": "x0fdH2hFqKY9HsOsEmi4",
     "path": [
       {
@@ -103,10 +103,7 @@
       "quantity": 4,
       "uid_tax_class": "Y1kxMxz7xC899ncCIMQH",
       "price": {
-        "base_cents": 13500,
         "replacement_cents": 0,
-        "chargeable_days": null,
-        "formula": "fixed",
         "subtotal_cents": 54000,
         "subtotal_discounted_cents": 54000,
         "discount": null,
@@ -127,7 +124,27 @@
             "type": "percent"
           }
         ],
-        "total_cents": 59535
+        "total_cents": 59535,
+        "price_formula": {
+          "uid": "FixedPriceFormula000",
+          "name": "Fixed",
+          "basis": "flat"
+        },
+        "rates": [
+          {
+            "rate_key": "flat",
+            "amount_cents": 13500
+          }
+        ],
+        "counts": [
+          {
+            "rate_key": "flat",
+            "num": 1,
+            "den": 1
+          }
+        ],
+        "base_percent": null,
+        "stated_cents": null
       },
       "stock_method": "none",
       "order_number": 976,
@@ -140,7 +157,11 @@
       "inclusion_type": null,
       "zero_priced": false,
       "crms_id": 247,
-      "coa_revenue": 4210
+      "ledger_account": 4210,
+      "uid_tracking_category": "5FoOYkx0IG9uiM9KTazl",
+      "quantity_per_parent": null,
+      "uid_tax_class_override": null,
+      "exchanged_for": []
     }
   ],
   "totals": {
@@ -170,6 +191,8 @@
   "query_by_invoices": [
     "E0MfaT3PqtwqenuUznnV"
   ],
+  "credit_notes": [],
+  "query_by_credit_notes": [],
   "query_by_items": [
     "nd9Vf726vTqgZjPcyZSu"
   ],
@@ -179,14 +202,18 @@
   ],
   "bookings_breakdown": {
     "quoted": 0,
-    "reserved": 0,
-    "prepped": 0,
-    "out": 0,
-    "returned": 0,
+    "committed": 0,
+    "staged": 0,
+    "held": 0,
+    "ended": 0,
     "lost": 0,
     "damaged": 0,
     "cleaning": 0,
-    "maintenance": 0
+    "maintenance": 0,
+    "transit_to_holder": 0,
+    "transit_to_owner": 0,
+    "lost_unrecovered": 0,
+    "damaged_settled": 0
   },
   "crms_id": 1003,
   "crms_status": "Open",

@@ -17,7 +17,7 @@
 
      What survives is narrower and still decides it: the two populations spell
      the chain under DIFFERENT KEYS. An order and an invoice carry a frozen
-     `DocumentOrganizationSnapshot` at `organization.path`; a pick sheet and a
+     `DocumentOrganizationSnapshot` at `counterparty.path`; a pick sheet and a
      movement session carry `organization.organization_path`. So there is still
      no single expression this partial could evaluate that is right for both, and
      each caller composes with `it.organizations.composeOrgName` before handing

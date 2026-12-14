@@ -41,16 +41,20 @@ const { items, orders } = session;
 // their jobs each line settled.
 const groups = it.sessions.groupSessionItemsByOrder(items);
 
-// A movement TYPE, rendered the way the manager renders one.
+// What the operator DID, rendered the way the manager renders it
+// (`manager/src/utils/movementSessions.ts`): the kind code in the movement’s id,
+// `{session}|{code}|{subject}`, in title case. `check_in` reads "Check In" on
+// both surfaces.
 //
-// ⚠️ Deliberately a generic transform, not a lookup table. `@cfs/core` has no
-// movement-type label helper on purpose — the manager writes
-// `startCase(camelCase(t))` (`MovementTimeline.tsx`) and a hand-written map in
-// core would be a second authority that disagrees with it the first time either
-// side is edited, over WORDING, which is a template’s own business. This is the
-// same transform, so `check_in` reads "Check In" on both surfaces.
-const actionLabel = (type) =>
-  type.split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+// 🔴 **The code, never `item.type`.** One type now states a physical fact that
+// several actions share: `stage` is a prep on an order and an undone put-away on
+// a receipt. The codes are frozen, so a receipt reprinted from an old session
+// reads as it did.
+//
+// ⚠️ A generic transform, not a lookup table: a table would print nothing for
+// the code somebody forgot to add to it.
+const actionLabel = (item) =>
+  item.uid.split("|")[1].split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 
 // The Reference column is CONDITIONAL because the field is usually empty:
 // `POST /returns` and the checkout write `reference: ""` unless the operator
@@ -91,10 +95,10 @@ const showOrderBanner = groups.length > 1;
 //   has looked at yet, and a permanently blank column is worse than no column.
 //   Add it when a writer starts setting labels, not before.
 //
-// • `items[].custody` — the breakdown-key transition (`out` → `returned`). It IS
+// • `items[].custody` — the stage transition (`held` → `ended`). It IS
 //   populated on every row, but it restates the Action column in internal
 //   vocabulary: a customer who has read the Action cell does not also need the
-//   breakdown keys behind it.
+//   stages behind it.
 //
 // • `items[].serialized_details` — `null` on every stored movement. Asset tags
 //   and scan input are explicitly out of scope (manager#312).
@@ -211,7 +215,7 @@ const showOrderBanner = groups.length > 1;
                silently omits a line the customer handed over is worse than one
                that cannot name it. */%>
           <td><%= item.name %></td>
-          <td><%= actionLabel(item.type) %></td>
+          <td><%= actionLabel(item) %></td>
           <td class="center"><%= item.quantity %></td>
           <%/* The row’s identity in the journal, and how a dispute gets settled
                — `movement 881` addresses exactly one document. Unique across

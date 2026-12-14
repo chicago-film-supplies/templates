@@ -246,6 +246,27 @@ const sections = sheet.orders.flatMap(function (order) {
   });
 });
 
+// ── Per-product totals across the sheet ─────────────────────────────────────
+//
+// A product that prints on more than one row (a kit component and a standalone
+// line, the same item in two groups, two destinations, two orders) gets a Qty
+// column of its own naming how many the WHOLE SHEET carries, so the person loading it
+// can count the pile once rather than add rows up (owner, 2026-10-14).
+//
+// Keyed on the product `uid`, the same key `consolidateItems` uses, and summed
+// from the PRINTED rows’ own line quantities: a hidden zero-priced component is
+// not on the page, so it is not in a total the page asks the reader to check.
+// Never from a booking — see the NOT-rendered list below.
+const productTotals = new Map();
+sections.forEach(function (section) {
+  section.rows.forEach(function (row) {
+    const seen = productTotals.get(row.uid) || { rows: 0, quantity: 0 };
+    seen.rows += 1;
+    seen.quantity += row.quantity;
+    productTotals.set(row.uid, seen);
+  });
+});
+
 // ── The facts this document states ──────────────────────────────────────────
 
 // The direction, in the words a person uses for it. Not a lookup table in core:
@@ -277,58 +298,66 @@ const customerName = sheet.organizations.length === 1
 const showOrderBanner = sheet.orders.length > 1;
 const showDestinationBanners = sections.length > 1;
 
-const allRows = sections.flatMap(function (section) { return section.rows; });
-
-// ⚠️ The Stock column is CONDITIONAL, for the reason the receipt makes its
-// Reference column conditional: a headed column carrying one value on every row
-// reads as missing data rather than as inapplicable. `stock_method` earns its
-// place only when the page distinguishes — a serialized line is one a picker
-// checks an asset tag against, and a page of nothing but bulk lines holds no
-// such row to find.
-const hasSerialized = allRows.some(function (row) { return row.stock_method === "serialized"; });
-
-// The Stock cell of a serialized row names its UNIT NUMBERS as ranges, so the
-// customer can see which radios they were handed (api-cloudrun#1230). Numbers
-// only, never serials (owner, 2026-10-08).
+// A serialized row names its UNIT NUMBERS as ranges, so the customer can see
+// which radios they were handed (api-cloudrun#1230). Numbers only, never
+// serials (owner, 2026-10-08).
 //
-// ⭐ BOTH the `prepped` and the `out` sets, each labelled (owner, 2026-10-08):
+// They print as a DESCRIPTION line under the row, full width, the way the
+// quote prints an item description, rather than in a Stock column (owner,
+// 2026-10-12). A column held one or two cells of text on a page of bulk lines
+// and pushed Qty away from Type; a description line costs nothing on a row
+// that has no units.
+//
+// ⭐ BOTH the `staged` and the `held` sets (Prepped and Out), each labelled (owner, 2026-10-08):
 // a list printed mid-prep must say which units are packed and which have
-// already gone. The other unit buckets (`returned`, `lost`, `damaged`,
-// `cleaning`, `maintenance`) are custody AFTER the movement this paper travels
+// already gone. Every later stage is custody AFTER the movement this paper travels
 // with, and stay off it. Labels come from core’s declaration, the same words
 // the pick sheet prints.
 //
-// ⚠️ `units` is null on an UNTRACKED booking and on every booking a fixture
-// captured before core beta.635; a tracked booking with nothing prepped or out
-// has named no units yet. All three fall back to the word the column printed
-// before. A non-owner occurrence has no booking and falls back the same way.
+// The line always opens “Units:”, and a row whose booking has named no units
+// says so: “Units: unassigned” (owner, 2026-10-12). That covers `units` null
+// (an UNTRACKED booking, or a fixture captured before core beta.635) and a
+// tracked booking with nothing prepped or out yet. “Units” rather than the old
+// column’s “Serialized”: the line is about which units, not the stock method.
 //
-// One LINE per set, as on the pick sheet, so a long run that wraps never
-// separates a label from the numbers it names.
-const PACKED_UNIT_BUCKETS = ["prepped", "out"];
-function unitLines(row) {
-  const units = row.booking ? row.booking.units : null;
-  if (!units) return ["Serialized"];
-  const lines = PACKED_UNIT_BUCKETS
-    .filter(function (key) { return units[key] && units[key].length > 0; })
-    .map(function (key) { return u.BOOKING_BREAKDOWN_LABELS[key] + " " + u.formatUnitRanges(units[key]); });
-  return lines.length > 0 ? lines : ["Serialized"];
+// ⚠️ A row with NO booking prints no line. `pickSheetLineBooking` answers only
+// for the occurrence that owns an aggregate booking, so a second occurrence’s
+// units are printed on the owner’s row; “unassigned” there would be false.
+//
+// The sets are joined with ", ", the same separator the ranges inside a set
+// use; the bucket label is what marks where one set ends and the next begins.
+const PACKED_STAGES = ["staged", "held"];
+function unitText(row) {
+  if (row.stock_method !== "serialized" || !row.booking) return "";
+  const units = row.booking.units;
+  const sets = units
+    ? PACKED_STAGES
+      .filter(function (key) { return units[key] && units[key].length > 0; })
+      .map(function (key) { return u.OUTBOUND_STAGE_LABELS[key] + " " + u.formatUnitRanges(units[key]); })
+    : [];
+  return "Units: " + (sets.length > 0 ? sets.join(", ") : "unassigned");
 }
 
-// THREE unconditional columns — Item Description, Type, Qty — plus the one
-// conditional. This grid is NOT `partials/shared/items-grid.eta`: that partial
-// is 6 to 9 columns of money (Unit Price, Discount, Subtotal, Tax, Total), and a
-// packing list has none of them. This family shares the letterhead, the
-// destinations table, the footer and the stylesheet, and nothing else.
-const itemColumnCount = 3 + (hasSerialized ? 1 : 0);
+// FOUR columns — Item Description, Type, Qty, and the per-product sheet total
+// (“(15 of 38 total)”, owner 2026-10-14), which is blank on a product that
+// prints once. This grid is NOT
+// `partials/shared/items-grid.eta`: that partial is 6 to 9 columns of money
+// (Unit Price, Discount, Subtotal, Tax, Total), and a packing list has none of
+// them. This family shares the letterhead, the destinations table, the footer
+// and the stylesheet, and nothing else.
+const itemColumnCount = 4;
 
 // The second alignment edge of the page: the #items column boundary NEAREST THE
 // HALF-WAY POINT, rounding left. Same derivation as the quote, the invoice and
 // the receipt (see styles/base.css) — a fact about the shared page grid rather
 // than about any one family, and what keeps #details stopping on a real column
 // of the table below it.
-const addressColumnCount = itemColumnCount - 1;
-const addressBoundary = Math.floor((itemColumnCount - 1) / 2);
+//
+// ⚠️ Derived from the THREE item columns, not four. The total column is
+// appended after Qty and must not move the edge #details and #destinations
+// sit on; counting it would shift that edge from one half to one third.
+const addressColumnCount = 3 - 1;
+const addressBoundary = Math.floor(addressColumnCount / 2);
 
 // The destinations table draws every leg on the sheet in one block, so its
 // collection side is on when ANY leg has something coming back — the same
@@ -348,10 +377,14 @@ const returnSpan = addressColumnCount - addressBoundary;
 //   its zero-priced accessories, a `splitItem`, or a product appearing both
 //   standalone and as a kit component all name the SAME booking. Summing it per
 //   line is N× wrong. `it.pickSheets` ships no quantity helper for exactly this
-//   reason. Each row prints its own line `quantity` and nothing derived.
+//   reason. Each row prints its own line `quantity`; the only derived number is
+//   the per-product suffix above, summed from printed line quantities.
 //
-// • A unit total, at any level — not per destination, not for the sheet.
-//   Dropped on the owner’s instruction (2026-10-12), matching the pick sheet.
+// • A unit total across DIFFERENT products — not per destination, not for the
+//   sheet. Dropped on the owner’s instruction (2026-10-12), matching the pick
+//   sheet. The per-product suffix is a different number (one product, every
+//   row it prints on) and was asked for separately (2026-10-14).
+//
 //   `PickSheetDestination.quantity` and `PickSheet.quantity` are still on the
 //   document and are deliberately not read.
 //
@@ -470,11 +503,9 @@ const returnSpan = addressColumnCount - addressBoundary;
     <thead>
       <tr>
         <th scope="col" class="wide">Item Description</th>
-        <th scope="col">Type</th>
-        <% if (hasSerialized) { %>
-        <th scope="col">Stock</th>
-        <% } %>
-        <th scope="col" class="center">Qty</th>
+        <th scope="col" class="type">Type</th>
+        <th scope="col" class="qty">Qty</th>
+        <th scope="col" class="sheet-total"></th>
       </tr>
     </thead>
     <tbody>
@@ -528,16 +559,24 @@ const returnSpan = addressColumnCount - addressBoundary;
       </tr>
           <% } %>
           <% lastGroup = row.group_name; %>
-      <tr>
+          <% const units = unitText(row); %>
+      <%/* `item-end` marks the LAST row of an item, the description line when
+           there is one, so the light rule falls under the whole item rather
+           than between a row and its own units. */%>
+      <tr class="item<%= units ? "" : " item-end" %>">
         <%/* Indented 1em per level under a line item, the same rule and unit as
              the quote and invoice items grid. Banners are never indented. */%>
         <td style="padding-left: <%= row.depth %>em"><%= row.name %></td>
         <td class="capitalize"><%= row.type %></td>
-        <% if (hasSerialized) { %>
-        <td><% if (row.stock_method === "serialized") { unitLines(row).forEach(function (line) { %><div><%= line %></div><% }) } %></td>
-        <% } %>
-        <td class="center"><%= row.quantity %></td>
+        <% const productTotal = productTotals.get(row.uid); %>
+        <td class="qty"><%= row.quantity %></td>
+        <td class="sheet-total"><% if (productTotal.rows > 1) { %><strong><em>(<%= row.quantity %> of <%= productTotal.quantity %> total)</em></strong><% } %></td>
       </tr>
+          <% if (units) { %>
+      <tr class="item-description item-end">
+        <td class="wide" colspan="<%= bannerSpan %>" style="padding-left: <%= row.depth %>em"><%= units %></td>
+      </tr>
+          <% } %>
         <% }) %>
       <% }) %>
     </tbody>
