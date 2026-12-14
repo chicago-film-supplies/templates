@@ -29,6 +29,7 @@ import * as iconUtils from "@cfs/core/utils/icons";
 import { CFS_LOGO_SVG } from "@cfs/core/utils/icons";
 import * as moneyUtils from "@cfs/core/utils/money";
 import * as organizationUtils from "@cfs/core/utils/organizations";
+import * as phoneUtils from "@cfs/core/utils/phone";
 import { availableUtilNamespaces } from "@cfs/core/schemas";
 import {
   injectPartDefaults,
@@ -107,6 +108,10 @@ const UTIL_MODULES: Record<string, unknown> = {
   // once. That is the harness reporting a harness gap as a harness gap, which is
   // precisely what the silent skip could not do for `money`.
   organizations: organizationUtils,
+  // A stored phone is E.164, and `it.phone.formatPhone` is what prints it as
+  // `(312) 555-0142`. Core makes it always-on in the beta that tightens `Phone`;
+  // until that pin lands nothing requests this entry.
+  phone: phoneUtils,
 };
 
 /**
