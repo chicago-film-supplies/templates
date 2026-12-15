@@ -1,5 +1,5 @@
 {
-  "display_name": "Receipt",
+  "display_name": "Handover Slip",
   "collection_source": "movement-sessions",
   "collection_target": "receipts",
   "surfaces": [
