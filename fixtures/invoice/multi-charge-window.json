@@ -341,12 +341,10 @@
   "uid_thread": "WLO8e4OwSxG0qIJho8HS",
   "version": 3,
   "created_by": {
-    "uid": "manager-bot",
-    "name": "Reese Owen"
+    "uid": "botManager0000000000"
   },
   "updated_by": {
-    "uid": "migration-bot",
-    "name": "Avery Knox"
+    "uid": "botMigration00000000"
   },
   "created_at": {
     "_seconds": 1764646754,
