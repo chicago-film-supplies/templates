@@ -251,7 +251,7 @@ const durationText = (item) => {
           const contactText = (ep) => {
             const c = ep && ep.contact;
             if (!c) return "";
-            const phone = c.phones && c.phones.length > 0 ? c.phones[0] : null;
+            const phone = c.phones && c.phones.length > 0 ? it.phone.formatPhone(c.phones[0]) : null;
             return [c.name, phone].filter(Boolean).join(" - ");
           };
           const instructionsText = (ep) => (ep && ep.instructions) || "";

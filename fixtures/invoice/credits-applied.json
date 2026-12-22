@@ -241,12 +241,10 @@
   "uid_thread": "gnepnmpwip0wr7hPckON",
   "version": 4,
   "created_by": {
-    "uid": "manager-bot",
-    "name": "Riley Bishop"
+    "uid": "botManager0000000000"
   },
   "updated_by": {
-    "uid": "script",
-    "name": "Logan"
+    "uid": "botMigration00000000"
   },
   "created_at": {
     "_seconds": 1764646755,
