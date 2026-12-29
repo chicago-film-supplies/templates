@@ -825,7 +825,16 @@
   "credit_notes": [],
   "query_by_credit_notes": [],
   "query_by_items": [],
-  "query_by_contacts": [],
+  "query_by_destinations": [
+    "Dst1CounterPickup001",
+    "Dst2StageDelivery001"
+  ],
+  "query_by_contacts": [
+    "ContactAveryLarkin01",
+    "ContactAveryLarkin01",
+    "ContactRowanDoyle001",
+    "ContactRowanDoyle001"
+  ],
   "query_by_dates": [],
   "bookings_breakdown": {
     "quoted": 0,
