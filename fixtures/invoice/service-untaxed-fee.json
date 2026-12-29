@@ -121,6 +121,10 @@
       "exchange": null
     }
   ],
+  "query_by_destinations": [
+    "ICnEEB3e6GDOcFTTSyPP"
+  ],
+  "query_by_contacts": [],
   "items": [
     {
       "uid": "32FiXcTNb7ubPW7Zd3Jv",

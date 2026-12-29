@@ -130,6 +130,10 @@
       "exchange": null
     }
   ],
+  "query_by_destinations": [
+    "vTn8CTAwwJHEJZLBzsOw"
+  ],
+  "query_by_contacts": [],
   "items": [
     {
       "uid": "9hh6QasbzQ0XblAWoVI7",

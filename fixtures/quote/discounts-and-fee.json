@@ -395,6 +395,9 @@
     "CompedSandbagSet0001",
     "DeliverySetupRemove1"
   ],
+  "query_by_destinations": [
+    "IronworksLoftSpace01"
+  ],
   "query_by_contacts": [],
   "query_by_dates": [
     "2026-07-09",

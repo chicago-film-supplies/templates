@@ -120,6 +120,10 @@
       "exchange": null
     }
   ],
+  "query_by_destinations": [
+    "vTn8CTAwwJHEJZLBzsOw"
+  ],
+  "query_by_contacts": [],
   "items": [
     {
       "uid": "sfL6ZP7xDs1XxFHNvaHO",
