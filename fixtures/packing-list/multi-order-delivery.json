@@ -108,6 +108,7 @@
             },
             "customer_collecting": true,
             "customer_returning": true,
+            "jurisdiction": null,
             "exchange": null
           },
           "due_at": "2026-07-30T09:00:00.000-05:00",
@@ -423,6 +424,7 @@
             },
             "customer_collecting": false,
             "customer_returning": false,
+            "jurisdiction": null,
             "exchange": null
           },
           "due_at": "2026-08-31T09:00:00.000-05:00",
@@ -2074,6 +2076,7 @@
             },
             "customer_collecting": true,
             "customer_returning": true,
+            "jurisdiction": null,
             "exchange": null
           },
           "due_at": "2026-09-01T09:00:00.000-05:00",

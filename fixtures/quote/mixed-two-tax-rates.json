@@ -99,6 +99,7 @@
       },
       "customer_collecting": false,
       "customer_returning": false,
+      "jurisdiction": null,
       "exchange": null
     }
   ],

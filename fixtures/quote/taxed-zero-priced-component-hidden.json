@@ -71,6 +71,7 @@
       "collection": null,
       "customer_collecting": true,
       "customer_returning": null,
+      "jurisdiction": null,
       "exchange": null
     }
   ],
