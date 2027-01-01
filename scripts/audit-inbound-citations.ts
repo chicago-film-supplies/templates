@@ -46,7 +46,7 @@
  * check would report SKIPPED on every run and read as a passing step.
  *
  * Usage:  deno task lint:citations:inbound   (or the raw form below)
- *         deno run --allow-read scripts/audit-inbound-citations.ts [--verbose]
+ *         deno run --allow-read --allow-run=git scripts/audit-inbound-citations.ts [--verbose]
  * Exit:   0 clean or skipped · 1 collapsed corpus · 2 broken inbound citations.
  */
 import { CITATION, describesDeletion, isHistoryDoc, mainRepoFromGitFile } from "@cfs/core/utils/citations";
@@ -76,6 +76,33 @@ const WORKSPACE = path.dirname(MAIN_REPO);
 const OWN_REPO = path.basename(MAIN_REPO);
 const SIBLINGS = ["core", "api-cloudrun", "manager", "templates", "erp-spec", "claude-plugins"]
   .filter((r) => r !== OWN_REPO);
+
+/**
+ * The tree being judged. 🔴 `MAIN_REPO` is only for FINDING the siblings: run from a
+ * linked worktree it is a different checkout, so resolving this repo's own paths
+ * against it passed a branch that had deleted a cited file (core#162).
+ */
+const OWN_ROOT = Deno.cwd();
+
+async function git(...args: string[]): Promise<{ ok: boolean; out: string }> {
+  const { success, stdout } = await new Deno.Command("git", { args, cwd: OWN_ROOT, stderr: "null" }).output();
+  return { ok: success, out: new TextDecoder().decode(stdout).trim() };
+}
+let mergeBase: string | undefined;
+
+/**
+ * Is a path missing from `OWN_ROOT` for a reason OTHER than this branch deleting it?
+ * Yes when the branch point never had it and the main checkout does: the branch is
+ * merely behind, or the file is generated and git-ignored (`openapi.json`). Without
+ * this, a clean worktree is refused for files nobody touched.
+ */
+async function missingButNotDeleted(own: string): Promise<boolean> {
+  if (OWN_ROOT === MAIN_REPO) return false;
+  mergeBase ??= (await git("merge-base", "HEAD", "origin/HEAD")).out;
+  if (!mergeBase) return false;
+  if ((await git("cat-file", "-e", `${mergeBase}:${own.replace(/\/+$/, "")}`)).ok) return false;
+  return await exists(path.join(MAIN_REPO, own));
+}
 
 /** The union of what the four repos' own audits scan. */
 const ROOTS: Array<{ p: string; exts: string[] }> = [
@@ -168,6 +195,7 @@ async function exists(p: string): Promise<boolean> {
 }
 
 const broken: string[] = [];
+const notDeletedHere: string[] = [];
 let inbound = 0;
 const presentSiblings: string[] = [];
 
@@ -197,7 +225,8 @@ for (const sibling of SIBLINGS) {
         const cited = m[1];
         if (!cited.startsWith(`${OWN_REPO}/`)) continue;
         inbound++;
-        if (await exists(path.join(WORKSPACE, cited))) continue;
+        const own = cited.slice(OWN_REPO.length + 1);
+        if (await exists(path.join(OWN_ROOT, own))) continue;
         // 🔴 **A repo whose name matches one of its own top-level directories
         // makes the leading segment ambiguous, and this repo is one.** A
         // citation `templates/packing-list.meta.json` can mean
@@ -208,13 +237,17 @@ for (const sibling of SIBLINGS) {
         // disagreed about the same two citations and this one cried wolf.
         // Measured 2026-09-06: api-cloudrun reported 0 broken over 4,107
         // citations while this reported 2 into it.
-        if (await exists(path.join(WORKSPACE, OWN_REPO, cited))) continue;
+        if (await exists(path.join(OWN_ROOT, cited))) continue;
         // Prose that says the path is gone is a statement, not a stale citation.
         if (describesDeletion(text, m.index ?? 0)) continue;
         const citingRel = `${sibling}/${path.relative(repoDir, file)}`;
         const ex = EXEMPT.find((e) => e.from === citingRel && e.cited === cited);
         if (ex) {
           exemptUsed.add(`${ex.from}::${ex.cited}`);
+          continue;
+        }
+        if (await missingButNotDeleted(own) || (await missingButNotDeleted(cited))) {
+          notDeletedHere.push(`  ${citingRel}  ${cited}`);
           continue;
         }
         const line = text.slice(0, m.index ?? 0).split("\n").length;
@@ -268,6 +301,13 @@ if (staleExemptions.length > 0 && presentSiblings.length >= 2) {
       `\n  Either the citation moved or the exemption is obsolete. Remove it or repoint it.`,
   );
   Deno.exit(1);
+}
+
+if (notDeletedHere.length > 0) {
+  console.log(
+    `citations-inbound: ${notDeletedHere.length} cited path(s) not in this checkout, and not deleted by this branch ` +
+      `(it is behind, or the file is generated):\n${notDeletedHere.join("\n")}`,
+  );
 }
 
 if (broken.length > 0) {
