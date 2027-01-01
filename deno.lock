@@ -2,7 +2,7 @@
   "version": "5",
   "specifiers": {
     "jsr:@bgub/eta@^4.6.0": "4.6.1",
-    "jsr:@cfs/core@10.0.0-beta.887": "10.0.0-beta.887",
+    "jsr:@cfs/core@10.0.0-beta.888": "10.0.0-beta.888",
     "jsr:@std/assert@^1.0.19": "1.0.19",
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "jsr:@std/semver@^1.0.8": "1.0.8",
@@ -20,8 +20,8 @@
     "@bgub/eta@4.6.1": {
       "integrity": "be7a1dc9ff6df5650b1258d152c34f9122bae53a907b6cb2bbbb218a4ac8496d"
     },
-    "@cfs/core@10.0.0-beta.887": {
-      "integrity": "55eeb5ce442fa9b3c90c58667b78ad39dd790aefb9b76fe57409ee6362cd1303",
+    "@cfs/core@10.0.0-beta.888": {
+      "integrity": "2407d23349757cb4d58874e3a7f88267aa8590f6e706ca47b229e44fe1f3daec",
       "dependencies": [
         "npm:@date-fns/tz",
         "npm:currency.js",
@@ -67,7 +67,7 @@
   "workspace": {
     "dependencies": [
       "jsr:@bgub/eta@^4.6.0",
-      "jsr:@cfs/core@10.0.0-beta.887",
+      "jsr:@cfs/core@10.0.0-beta.888",
       "jsr:@std/assert@^1.0.19",
       "jsr:@std/semver@^1.0.8",
       "npm:@date-fns/tz@^1.5.0",
