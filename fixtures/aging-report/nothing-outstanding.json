@@ -10,17 +10,17 @@
     {
       "uid": "AC9VvSGD2VNMw1rGgf3l",
       "name": "Longview Productions LLC",
-      "derived": false
+      "level": "organization"
     },
     {
       "uid": "5i1WFURnFFZpzjOavY2U",
       "name": "Vantagepoint Media Inc",
-      "derived": false
+      "level": "project"
     },
     {
       "uid": "ebTofZBRYryagasD4wIX",
       "name": "Thistledown Films LLC",
-      "derived": false
+      "level": "department"
     }
   ],
   "anchor": "due_date",

@@ -16,7 +16,7 @@
         {
           "uid": "Y5fn1k7U06NUb7Ie2hN3",
           "name": "Meridian Media Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-15T00:00:00.000-05:00",
@@ -31,7 +31,7 @@
         {
           "uid": "EXJX1FXdJfyR7WNyVaeD",
           "name": "Stonecrop Pictures Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-15T00:00:00.000-05:00",
@@ -46,7 +46,7 @@
         {
           "uid": "2zWTg8dV4Oy8AfYO8sxB",
           "name": "Copperline Studios LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-16T00:00:00.000-05:00",
@@ -61,17 +61,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Kingfisher Media Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "5spRplcKLjcyqfryluqA",
           "name": "Northgate Pictures LLC",
-          "derived": false
+          "level": "department"
         }
       ],
       "anchor_date": "2026-09-17T00:00:00.000-05:00",
@@ -86,17 +86,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Kingfisher Media Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "5spRplcKLjcyqfryluqA",
           "name": "Northgate Pictures LLC",
-          "derived": false
+          "level": "department"
         }
       ],
       "anchor_date": "2026-09-17T00:00:00.000-05:00",
@@ -111,7 +111,7 @@
         {
           "uid": "glbhQnGZxOzHN0diGaCa",
           "name": "Emberton Pictures Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-17T00:00:00.000-05:00",
@@ -126,7 +126,7 @@
         {
           "uid": "glbhQnGZxOzHN0diGaCa",
           "name": "Emberton Pictures Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-17T00:00:00.000-05:00",
@@ -141,7 +141,7 @@
         {
           "uid": "Omyms3GkmyIreWjSuh2K",
           "name": "Goldenrod Media Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-18T00:00:00.000-05:00",
@@ -156,7 +156,7 @@
         {
           "uid": "nTpq3YIY4cth5todd4PV",
           "name": "Thistledown Films LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-18T00:00:00.000-05:00",
@@ -171,7 +171,7 @@
         {
           "uid": "NrjBZAPdoOMpFzlrPmNI",
           "name": "Redbird Productions LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-18T00:00:00.000-05:00",
@@ -186,7 +186,7 @@
         {
           "uid": "cWLMVJLNRy1pmtndYkud",
           "name": "Fernbank Studios LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-18T00:00:00.000-05:00",
@@ -201,7 +201,7 @@
         {
           "uid": "Omyms3GkmyIreWjSuh2K",
           "name": "Goldenrod Media Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-18T00:00:00.000-05:00",
@@ -216,7 +216,7 @@
         {
           "uid": "Sr5fxYLS5nfQwU0olrKc",
           "name": "Jasperfield Studios Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-18T00:00:00.000-05:00",
@@ -231,7 +231,7 @@
         {
           "uid": "hCdYsTi9NDWxq4ufvHhV",
           "name": "Inkwell Productions LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-18T00:00:00.000-05:00",
@@ -246,17 +246,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Kingfisher Media Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "s7WXepzsnaTbaKF0Et1T",
           "name": "Rooksbridge Media Group",
-          "derived": false
+          "level": "department"
         }
       ],
       "anchor_date": "2026-10-02T00:00:00.000-05:00",
@@ -271,7 +271,7 @@
         {
           "uid": "nnq6AnL1cjA7B7BS62GN",
           "name": "Kestrel Media Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-08-15T00:00:00.000-05:00",
@@ -286,17 +286,12 @@
         {
           "uid": "PRqxpQMdcfhdEIabdw7C",
           "name": "Harborlight Studios Inc",
-          "derived": false
-        },
-        {
-          "uid": "bJ9uakUaNOBLJNIEHnuX",
-          "name": "Dovetail Films LLC",
-          "derived": true
+          "level": "organization"
         },
         {
           "uid": "YWRsfgi3ARPpivx4eLh7",
           "name": "Umberfield Studios Group",
-          "derived": false
+          "level": "department"
         }
       ],
       "anchor_date": "2026-08-22T00:00:00.000-05:00",
@@ -311,7 +306,7 @@
         {
           "uid": "Omyms3GkmyIreWjSuh2K",
           "name": "Goldenrod Media Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-08-27T00:00:00.000-05:00",
@@ -326,7 +321,7 @@
         {
           "uid": "Omyms3GkmyIreWjSuh2K",
           "name": "Goldenrod Media Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-08-27T00:00:00.000-05:00",
@@ -341,7 +336,7 @@
         {
           "uid": "Omyms3GkmyIreWjSuh2K",
           "name": "Goldenrod Media Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-08-27T00:00:00.000-05:00",
@@ -356,7 +351,7 @@
         {
           "uid": "Omyms3GkmyIreWjSuh2K",
           "name": "Goldenrod Media Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-08-27T00:00:00.000-05:00",
@@ -371,7 +366,7 @@
         {
           "uid": "nTpq3YIY4cth5todd4PV",
           "name": "Thistledown Films LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-08-28T00:00:00.000-05:00",
@@ -386,7 +381,7 @@
         {
           "uid": "nTpq3YIY4cth5todd4PV",
           "name": "Thistledown Films LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-08-28T00:00:00.000-05:00",
@@ -401,7 +396,7 @@
         {
           "uid": "nTpq3YIY4cth5todd4PV",
           "name": "Thistledown Films LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-08-28T00:00:00.000-05:00",
@@ -416,7 +411,7 @@
         {
           "uid": "SiJSnxBysKnvnUqu35fj",
           "name": "Hollowpine Films Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-08-29T00:00:00.000-05:00",
@@ -431,7 +426,7 @@
         {
           "uid": "glbhQnGZxOzHN0diGaCa",
           "name": "Emberton Pictures Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-01T00:00:00.000-05:00",
@@ -446,7 +441,7 @@
         {
           "uid": "NrjBZAPdoOMpFzlrPmNI",
           "name": "Redbird Productions LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-01T00:00:00.000-05:00",
@@ -461,7 +456,7 @@
         {
           "uid": "nTpq3YIY4cth5todd4PV",
           "name": "Thistledown Films LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-04T00:00:00.000-05:00",
@@ -476,7 +471,7 @@
         {
           "uid": "PqXpfLBCxTry98Zd9p29",
           "name": "Bellweather Media Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "anchor_date": "2026-09-05T00:00:00.000-05:00",
@@ -518,7 +513,7 @@
         {
           "uid": "cWLMVJLNRy1pmtndYkud",
           "name": "Fernbank Studios LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -554,7 +549,7 @@
         {
           "uid": "SiJSnxBysKnvnUqu35fj",
           "name": "Hollowpine Films Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -590,7 +585,7 @@
         {
           "uid": "glbhQnGZxOzHN0diGaCa",
           "name": "Emberton Pictures Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -626,7 +621,7 @@
         {
           "uid": "Y5fn1k7U06NUb7Ie2hN3",
           "name": "Meridian Media Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -662,7 +657,7 @@
         {
           "uid": "2zWTg8dV4Oy8AfYO8sxB",
           "name": "Copperline Studios LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -698,17 +693,12 @@
         {
           "uid": "PRqxpQMdcfhdEIabdw7C",
           "name": "Harborlight Studios Inc",
-          "derived": false
-        },
-        {
-          "uid": "bJ9uakUaNOBLJNIEHnuX",
-          "name": "Dovetail Films LLC",
-          "derived": true
+          "level": "organization"
         },
         {
           "uid": "YWRsfgi3ARPpivx4eLh7",
           "name": "Umberfield Studios Group",
-          "derived": false
+          "level": "department"
         }
       ],
       "totals": {
@@ -744,7 +734,7 @@
         {
           "uid": "hCdYsTi9NDWxq4ufvHhV",
           "name": "Inkwell Productions LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -780,7 +770,7 @@
         {
           "uid": "nTpq3YIY4cth5todd4PV",
           "name": "Thistledown Films LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -816,7 +806,7 @@
         {
           "uid": "PqXpfLBCxTry98Zd9p29",
           "name": "Bellweather Media Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -852,7 +842,7 @@
         {
           "uid": "nnq6AnL1cjA7B7BS62GN",
           "name": "Kestrel Media Group",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -888,7 +878,7 @@
         {
           "uid": "Sr5fxYLS5nfQwU0olrKc",
           "name": "Jasperfield Studios Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -924,7 +914,7 @@
         {
           "uid": "NrjBZAPdoOMpFzlrPmNI",
           "name": "Redbird Productions LLC",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -960,17 +950,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Kingfisher Media Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "s7WXepzsnaTbaKF0Et1T",
           "name": "Rooksbridge Media Group",
-          "derived": false
+          "level": "department"
         }
       ],
       "totals": {
@@ -1006,17 +996,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Kingfisher Media Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "5spRplcKLjcyqfryluqA",
           "name": "Northgate Pictures LLC",
-          "derived": false
+          "level": "department"
         }
       ],
       "totals": {
@@ -1052,7 +1042,7 @@
         {
           "uid": "EXJX1FXdJfyR7WNyVaeD",
           "name": "Stonecrop Pictures Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {
@@ -1088,7 +1078,7 @@
         {
           "uid": "Omyms3GkmyIreWjSuh2K",
           "name": "Goldenrod Media Inc",
-          "derived": false
+          "level": "organization"
         }
       ],
       "totals": {

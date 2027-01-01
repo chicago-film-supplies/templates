@@ -14,7 +14,7 @@
       {
         "uid": "KestrelMediaGroup001",
         "name": "Kestrel Media Group",
-        "derived": false
+        "level": "organization"
       }
     ],
     "crms_id": null,

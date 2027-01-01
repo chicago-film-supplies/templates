@@ -23,7 +23,7 @@
     {
       "uid": "gql6Tjro2tSVrgP5NKOH",
       "name": "Nightjar Productions LLC",
-      "derived": false
+      "level": "organization"
     }
   ],
   "anchor": "date",
@@ -37,17 +37,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Hollowpine Films Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "s7WXepzsnaTbaKF0Et1T",
           "name": "Rooksbridge Media Group",
-          "derived": false
+          "level": "department"
         }
       ],
       "anchor_date": "2026-09-17T00:00:00.000-05:00",
@@ -62,17 +62,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Hollowpine Films Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "5spRplcKLjcyqfryluqA",
           "name": "Northgate Pictures LLC",
-          "derived": false
+          "level": "department"
         }
       ],
       "anchor_date": "2026-09-02T00:00:00.000-05:00",
@@ -87,17 +87,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Hollowpine Films Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "5spRplcKLjcyqfryluqA",
           "name": "Northgate Pictures LLC",
-          "derived": false
+          "level": "department"
         }
       ],
       "anchor_date": "2026-09-02T00:00:00.000-05:00",
@@ -139,17 +139,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Hollowpine Films Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "s7WXepzsnaTbaKF0Et1T",
           "name": "Rooksbridge Media Group",
-          "derived": false
+          "level": "department"
         }
       ],
       "totals": {
@@ -185,17 +185,17 @@
         {
           "uid": "gql6Tjro2tSVrgP5NKOH",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "TXQfo7P2LXDFzesvdhbS",
           "name": "Hollowpine Films Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "5spRplcKLjcyqfryluqA",
           "name": "Northgate Pictures LLC",
-          "derived": false
+          "level": "department"
         }
       ],
       "totals": {
