@@ -109,6 +109,7 @@
       },
       "customer_collecting": true,
       "customer_returning": true,
+      "jurisdiction": null,
       "exchange": null
     }
   ],
