@@ -15,10 +15,10 @@ HTML/Eta templates rendered server-side (via `api-cloudrun`) into PDFs using Got
 **Editing an open draft: MCP tools, not raw git.** The two stores do not sync in *either* direction, so whichever one you write is the only one that moves.
 
 - `templates_propose_edit` writes the Firestore draft, which **never reaches the DRAFT branch** — `commit_draft` / `release_draft` are what do. (It does reach `staging/<uid>`, per the note above; that branch is durability, not publication, and nothing reads it as content.) A draft can accumulate arbitrary work invisible to `git log`. This is not hypothetical: 18 edits (v41 → v66, 2026-08-11/12) were lost that way and had to be reconstructed from a session transcript. **templates#79.**
-  - **The system now says so, so believe it rather than tracking it yourself.** `propose_edit` warns on every save that leaves the draft ahead of its branch; `templates_abandon_draft` refuses **422 `DRAFT_HAS_UNCOMMITTED_WORK`** (pass `force` to discard on purpose); and the manager badges the branch row and the editor **"not in git"**. All three read `committed_content_hash`, which is stamped at create as well as commit/release. **A silent abandon is now a bug, not the expected behaviour.**
+  - **The system now says so, so believe it rather than tracking it yourself.** `propose_edit` warns on every save that leaves the draft ahead of its branch; `templates_abandon_draft` refuses **422 `DRAFT_HAS_UNCOMMITTED_WORK`** when the draft holds work that is on no branch at all, not even `staging/<uid>` (pass `force` to archive it anyway); and the manager badges the branch row and the editor **"not in git"**. The hash behind them, `committed_content_hash`, is stamped at create as well as commit/release. It does not cover `params`, which are compared separately. **A silent abandon is now a bug, not the expected behaviour.**
 - A `git commit` on a `draft/*` branch **never reaches Firestore.** The manager preview and `templates_render_preview` go on serving the pre-edit content. Measured 2026-08-14 on `draft/quote/32918fe7`: the Firestore family was last written at 14:38:45 CDT (draft creation) and the git commit landed at 15:06:45 — the draft never moved, and the edit was invisible to every surface except the git working tree and the PR diff.
 
-So while a draft is open, author through `templates_create_draft` → `templates_propose_edit` → `templates_commit_draft` → `templates_release_draft` (which opens the PR). Since 2026-10-08 an agent may also finish it — `templates_bless_golden` once the diffs are reviewed, then `templates_merge_draft` — under a TEMPORARY owner grant; see § *Who merges*. That is the one path that leaves both stores in step, and it is what the manager and the golden gate read.
+So while a draft is open, author through `templates_create_draft` (which opens the pull request, as a GitHub draft) → `templates_propose_edit` → `templates_commit_draft` → `templates_release_draft` (which commits, marks that pull request ready and tries to arm auto-merge). An agent may also finish it — `templates_bless_golden` once the diffs are reviewed, then `templates_merge_draft` — under a standing owner grant; see § *Who merges*. That is the one path that leaves both stores in step, and it is what the manager and the golden gate read.
 
 **On a `draft/*` branch, raw git can no longer reach template content at all.** `.claude/hooks/draft-content-guard.sh` is a committed `PreToolUse` hook that denies `Edit`/`Write`/`MultiEdit` on `templates/*.eta`, `templates/*.meta.json`, `styles/*.css`, `partials/**` and `layouts/*.eta` whenever the file's checkout is on a `draft/*` branch, and its refusal carries the MCP call to make instead. It keys off the **branch**, not the repo, so a worktree on `main`, `sandbox` or a `chore/…` branch is untouched; and it is committed, so it reaches every machine and every cloud agent — unlike the workspace `CLAUDE.md`.
 
@@ -32,22 +32,22 @@ Raw git stays correct for everything that is *not* owned template content: `fixt
 
 **This is the whole reason the deny above is affordable.** `templates/quote.eta` is ~950 lines / 48 KB; a whole-body `content` save re-emitted ~13k tokens for a one-line change and gave the model 949 lines it wasn't trying to touch a chance to drift. That asymmetry is why prose kept losing to `Edit`. Prefer `edits` for an existing file and keep `content` for creating or genuinely rewriting one.
 
-### The sidecar: one writer per section, and none of them is a draft
+### The sidecar: one writer per section, and a content save is none of them
 
-`templates/<git_path>.meta.json` is the one owned path with **no** authoring surface in a draft:
+`templates/<git_path>.meta.json` is the one owned path a content save cannot write:
 
 | section | its one writer |
 |---|---|
-| `display_name`, `surfaces`, `depends_on` | `PATCH /templates/{uid}/metadata` (manager: the Details form) — commits on its own `meta/*` branch |
-| `render` (margins, `filename`, `footer`, `header`) | the same route — **new**; the manager's Details form is that block's first editing surface anywhere |
+| `display_name`, `surfaces` | `PATCH /templates/{uid}/metadata` (manager: the Details form) — its own `meta/*` pull request, which merges without a draft |
+| `depends_on` (its order too), `render` (margins, `filename`, `footer`, `header`) | the same route — commits onto the family's **open draft**, because both change the render. No open draft is a 422 `METADATA_NEEDS_DRAFT`; with several, name one with `uid_draft` |
 | `fixtures[]` (incl. each entry's `params` — the state its golden is taken at) | the fixture verbs (`templates_capture_fixture` / `set` / `describe` / `remove_fixture`) — commit to the draft branch directly |
 | `params[]` | the draft's typed `params` (the `params` argument, or the manager's Params tab) — the sidecar copy is **derived from it at commit** |
 
 `templates_propose_edit` **422s on the sidecar** in both `content` and `edits`, and the guard hook denies a file edit of it. What a draft's content map holds is a **render input** — `extractRenderConfig` reads the `render` block out of it at render time, which is the whole reason `ownedContent.ts` keeps it in the map — and a render input is not an authoring surface.
 
-⚠️ **This closed a silent revert, and the revert is the reason the rule is this strict.** `commit_draft` / `release_draft` pushed the draft's whole content map, sidecar included. A dirty draft does not adopt a merged `meta/*` change on rebase (`content_refreshed: false`, § below), so the branch carried an operator's rename while the draft's map did not — and the next commit wrote the old name back over it. Nothing reported it; it appeared only as a line in the release PR's diff, in a file nobody opens that PR to read. Both verbs now resolve the sidecar **off the branch** and overlay the draft's `params`, then refresh the draft's own copy from what they pushed. A stale sidecar in a draft cannot revert anything, because it is never what gets committed.
+⚠️ **A draft's stale copy of the sidecar cannot revert anything, because it is never what gets committed.** `commit_draft` and `release_draft` read the sidecar **off the branch**, put the draft's `params` in, and refresh the draft's own copy from what they pushed.
 
-⚠️ **`serializeSidecarCanonical` used to DELETE every key it did not name, and `render` was not on its list.** Renaming `quote` through `PATCH /metadata` would have dropped its four margins, its base font size, its filename expression and `partials/quote/footer.eta` in the same commit. It is lossless now (`api-cloudrun/src/services/templates/sidecarFormat.ts`), and a `render` change is treated as **visual**: the PR is left open for a human, and the publish cuts a real version rather than a metadata-only projection — because the document renders differently.
+⚠️ **The sidecar serializers keep keys they do not name** (`api-cloudrun/src/services/templates/sidecarFormat.ts`). Keep it so: a dropped `render` block is a PDF with no margins, filename or footer. A `render` or `depends_on` change is **visual**, so it is reviewed on the draft, and its publish cuts a real version.
 
 ### Operator vocabulary — git is the engine, not the interface
 
@@ -73,11 +73,11 @@ does, and they are the vocabulary to use here as well:
 
 | PR | merged by | why |
 |---|---|---|
-| **template content** (anything a `templates_release_draft` opens) | **a human authorizes; GitHub lands it** | it changes what a customer receives, and `visual-diff` green means "rendered without erroring", not "renders correctly" |
-| **template content, via MCP** — TEMPORARY owner grant, 2026-10-08: *"until manager stabilizes mcp should be able to bless goldens and approve/merge releases"* | **an agent may bless (after reviewing the per-fixture diffs) and REQUEST the merge** with `templates_merge_draft`; GitHub lands it only once the required checks have **passed on the head sha** | operators have no GitHub access and the manager's bless/merge path is not yet dependable. The required checks stay the gate, there is no bypass tool, and blessing IS the "renders correctly" judgment, so it is never a way to make a red check go away. Revisit: chicago-film-supplies/api-cloudrun#1246 |
+| **template content** (anything a `templates_release_draft` releases) | **the operator authorizes in the manager; GitHub lands it** | it changes what a customer receives, and `visual-diff` green means "rendered without erroring", not "renders correctly" |
+| **template content, via MCP** — standing owner grant (chicago-film-supplies/api-cloudrun#1246) | **an agent may bless (after reviewing the per-fixture diffs) and REQUEST the merge** with `templates_merge_draft`; GitHub lands it only once the required checks have **passed on the head sha** | operators have no GitHub access, and template work is never reviewed, merged or fixed on GitHub. The required checks stay the gate, there is no bypass tool, and blessing IS the "renders correctly" judgment, so it is never a way to make a red check go away |
 | **`@cfs/core` pin bump** — only `deno.json` + `deno.lock`, **every** exactly-pinned entry (bump by pattern, never by a remembered count — see § Dependencies) | **agents merge automatically** | mechanical and verifiable: nothing here imports the propagation catalog, `deno check` over the tracked TypeScript either passes or does not, and the alternative is a PR per publish accumulating unmerged while the other three repos have already moved |
 
-⚠️ **"Humans merge" has not described the mechanism since auto-merge was enabled, and the intent it protects is intact — state the intent, not the button.** `releaseDraftVersion` arms auto-merge, so GitHub performs the landing; `README.md`'s lifecycle diagram has documented merge-when-green for as long. What a human actually does is **authorize twice**: at `release`, and again at **approving the renders** when there is a visual change. That bless press *is* the "renders correctly" judgment this rule exists to protect — the human judgment is real, the merge keystroke was never the thing carrying it. Nobody presses "Approve & merge"; no such button exists any more.
+⚠️ **"Humans merge" has not described the mechanism since auto-merge was enabled, and the intent it protects is intact — state the intent, not the button.** `releaseDraftVersion` tries to arm auto-merge, so GitHub normally performs the landing (it refuses to arm on `sandbox`, or on a pull request that is already green; then call merge); `README.md`'s lifecycle diagram has documented merge-when-green for as long. The authorization happens **twice**: at `release`, and again at **approving the renders** when there is a visual change. That bless *is* the "renders correctly" judgment this rule exists to protect, whether an operator or an agent makes it. Nobody presses "Approve & merge"; no such button exists any more.
 
 **Alex, 2026-08-18: "merge automatically"** — standing, for the pin-bump row only. It does not extend to a PR that touches template content, a fixture, a golden or a workflow, even when an agent opened it and even when CI is green. If a bump PR touches anything beyond `deno.json`/`deno.lock`, it is not this row.
 
@@ -105,11 +105,11 @@ Source of truth for the set: `ownsTemplatePath` (`api-cloudrun/src/services/temp
 | `templates/<gp>.meta.json` | yes (render input) | **no — 422** | **denied** | Details form (identity + `render`), Params tab, Fixtures tab |
 | the `files[]` of each component in `depends_on` (`layout`, `letterhead`, `destinations`, `line-items` — see the table below) | yes (frozen copy of the DECLARED components only) | yes, but don't | **denied** | via the **component** editor |
 | `fixtures/<gp>/*.json` | no (branch only) | the fixture verbs | allowed | Fixtures tab |
-| `goldens/**` | no | no | allowed | visual diff + approve the renders |
+| `goldens/**` | no | only by `templates_bless_golden` | allowed | visual diff + approve the renders |
 
 ⚠️ **A family renders with its own files plus the `files[]` of the components its sidecar declares in `depends_on` — nothing else (api-cloudrun#1245).** Until 2026-10-09 every `partials/shared/**` file was copied into every family's version. Now an `includeAsync` of a partial whose component the family does not declare is absent from its render and fails `visual-diff` with `EtaNameResolutionError`. **Declare the component before you include its partial.** Stylesheets join components first, in `depends_on` order, with the family's own `styles/<gp>.css` LAST, so a family overrides its components and never the reverse.
 
-The shared overlay is excluded from the template editor on purpose: those files belong to a COMPONENT family, and editing a draft's frozen copy forks it — `rebaseDraftVersion` reconciles that divergence only while the draft is clean, so a dirty draft keeps the fork and its commit writes it onto the branch. Change them in a draft of the component family instead; consuming templates pick them up on their next publish.
+The shared overlay is excluded from the template editor on purpose: those files belong to a COMPONENT family. A draft's copy is a cache, and committing a change to it changes every family that uses the component. When that copy conflicts, "Update from main" takes `main`'s. Change them in a draft of the component family instead; consuming templates pick them up on their next publish.
 
 ⚠️ **"MCP writable: yes, but don't" now reads "yes, in the COMPONENT'S draft" — the component-draft path is the EXPECTED route, not a mistake.** The shared chrome is four components (api-cloudrun#1245, split from the one `base` component on 2026-10-09). Read the ownership from `template-components/*.meta.json`, which is the authority:
 
@@ -126,18 +126,18 @@ The shared chrome is where the brand lives, so editing it is ordinary work; what
 
 ⚠️ **`partials/<gp>/**` was INVISIBLE in the manager until now, and had been all along.** It has been owned, MCP-writable and pushed by every draft commit since the pipeline existed, with no tab — so the quote footer could only be seen by its effect in the PDF preview. The editor now lists any `partials/<gp>/*` key present in the content map (never a bare `Object.keys(content)`, which would expose the shared overlay).
 
-⚠️ **The quote footer is no longer one of them — it is `partials/shared/footer.eta`, a file of the `layout` COMPONENT** (templates#140; `base` until the 2026-10-09 split). It is listed in `template-components/layout.meta.json`'s `files[]`, and `templates/quote.meta.json`'s `render.footer` points at it. **Edit it in a draft of the `layout` component, not a quote draft** — editing a consuming template's frozen copy forks it, and `rebaseDraftVersion` reconciles that only while the draft is clean. `partials/<gp>/**` remains owned and writable for genuinely per-template partials; there just are not any right now.
+⚠️ **The quote footer is no longer one of them — it is `partials/shared/footer.eta`, a file of the `layout` COMPONENT** (templates#140; `base` until the 2026-10-09 split). It is listed in `template-components/layout.meta.json`'s `files[]`, and `templates/quote.meta.json`'s `render.footer` points at it. **Edit it in a draft of the `layout` component, not a quote draft** — a consuming template's copy is a cache, and committing a change to it changes every family that uses the component. `partials/<gp>/**` remains owned and writable for genuinely per-template partials; there just are not any right now.
 
 ⚠️ **And the footer is no longer the only shared partial, nor the only KIND.** `letterhead`, `destinations`, `items-grid` and `totals` are body fragments a template pulls in with `includeAsync` (§ Includes), where the footer is pulled in by the sidecar's `render.footer`. Same directory, same content map, same component — two different mechanisms reach them, and only the footer's renders in an isolated frame.
 
-### ⚠️ Part partials render where CSS cannot reach, and nothing but production renders them
+### ⚠️ Part partials render where CSS cannot reach
 
 A `render.footer`/`render.header` partial is its OWN document in an isolated Chromium frame that loads no external resources. It therefore sees no stylesheet of its own accord; `api-cloudrun`'s `injectPartDefaults` injects the document's overlay at the START of that frame's head as a DEFAULT the partial may override. Two consequences worth knowing before editing one:
 
 - **Do not restate the document's font size in a part partial.** It inherits the quote's root through the injected overlay, so `body { font-size: 10px }` is at best redundant and at worst silently wrong the day the document's root moves — which is exactly what happened (templates#114). Geometry that is a fact about the PAGE (`padding-top: 12px`) stays absolute on purpose.
 - ⚠️ **Never write the literal opening `head` tag in a part partial, even inside a CSS comment.** `injectPartDefaults` finds its insertion point with a regex over the whole string, so prose mentioning the tag is matched as if it were the document's own and the entire overlay is spliced there. Measured while writing templates#140: ~26 KB of CSS landed inside a comment, closed the `<style>` early, and the shipped footer rendered the stylesheet as body text. Anchored in api-cloudrun since, but the partial-side habit is still the cheaper guard.
 
-**Neither gate covers this frame.** The golden gate screenshots the body only (`renderGoldenHtml` takes `{body, layout, styles}`), and `deno task preview` inlines the footer *below* the body inside the same document, where its `<style>` leaks onto the whole preview. **Render a real PDF and look at it when you touch a part partial.** templates#137 tracks closing the gap.
+**The footer and header each have their own golden, one per family** (`_footer.png`, `_header.png`). The body golden says nothing about them. They must not depend on the document: a frame that differs between fixtures is a 422 `FRAME_NOT_DOCUMENT_INDEPENDENT`. `deno task preview` shows the footer in an isolated frame below the body, built by the same core function as production. **Render a real PDF and look at it when you touch a part partial.**
 
 **What templates#126 actually showed.** 187 lines of quote work were authored with raw `Edit`/`Write` on `draft/quote/bd7dfc09`, committed with raw git, released and merged. The **publish was correct** — `publishFromMerge` resolves content from the merged SHA, so git-canonical published the newer content and not the stale Firestore copy. The gap was never publishing: for the whole life of that draft the manager showed pre-edit content, the draft preview could not show the work, and `git log` was the only witness. Patch mode plus the guard hook is the fix for *that*, not for publishing.
 
@@ -184,9 +184,7 @@ Fixtures are **files-authoritative for discovery**: the renderer globs `fixtures
 
 ⚠️ **The lint fails CLOSED on an unreachable registry, and `lint:deployed-enums` beside it fails OPEN. That is deliberate — do not make them agree.** A missed enum member 500s the publish webhook loudly and is re-runnable; a missed PII mask succeeds quietly and writes customer data into git history, which nothing recalls. `scripts/lint-capture-floor.ts`'s header carries the comparison.
 
-**A fixture write no longer desyncs the draft** (api-cloudrun#524, fixed). The fixture verbs commit `templates/<gp>.meta.json` straight to the branch; until the fix they did not touch the draft's Firestore `content`, so the next `commit_draft` — **or `release_draft`, which also commits** — wrote the pre-capture sidecar back over the branch, deleting every captured entry while the `fixtures/*.json` files survived. The verbs now mirror the sidecar into the draft, so the old workaround (a hand-written `propose_edit` carrying the branch's sidecar byte-for-byte) is obsolete; **if you find it in an older plan doc, do not re-apply it.** The last uncovered path is now covered too (api-cloudrun#553, fixed): `PATCH /templates/{uid}/metadata` still writes the same sidecar on its own `meta/*` branch, but `rebaseDraftVersion` adopts the merged head wholesale when the draft is **clean**, so a metadata edit reaches an open draft through a rebase. ⚠️ **The condition is load-bearing — a DIRTY draft does not pick it up.** Rebasing one reports `content_refreshed: false` and leaves the content map alone, because adopting the head would discard the uncommitted work. So if a metadata edit seems not to have landed in your draft: commit first, then rebase.
-
-⚠️ **The draft's stale sidecar can no longer REVERT that metadata edit, which is the half that used to hurt.** Not picking a change up is a display problem you notice; writing the old value back over it is a data problem you do not. `commit_draft` / `release_draft` resolve the sidecar off the branch now (§ The sidecar), so committing a dirty draft brings its copy forward instead of pushing it back — and the "commit first, then rebase" advice above now works in one step rather than needing the rebase to un-do a revert.
+**A fixture write no longer desyncs the draft** (api-cloudrun#524, fixed). The fixture verbs commit `templates/<gp>.meta.json` straight to the branch; until the fix they did not touch the draft's Firestore `content`, so the next `commit_draft` — **or `release_draft`, which also commits** — wrote the pre-capture sidecar back over the branch, deleting every captured entry while the `fixtures/*.json` files survived. The verbs now mirror the sidecar into the draft, so the old workaround (a hand-written `propose_edit` carrying the branch's sidecar byte-for-byte) is obsolete; **if you find it in an older plan doc, do not re-apply it.** A `display_name` or `surfaces` edit lands through its own `meta/*` pull request, so it reaches an open draft through "Update from main" (`rebaseDraftVersion`). A dirty draft is committed first, so git merges both sides and nothing is lost.
 
 The sidecar's `render` block (`margin_*`, `filename` as an Eta string, `footer`/`header` partial paths) drives Gotenberg PDF generation — full field semantics in the `cfs-template-authoring` skill.
 
@@ -196,7 +194,7 @@ The sidecar's `render` block (`margin_*`, `filename` as an Eta string, `footer`/
 
 ## Template context (summary)
 
-**Always on:** `it.doc` (the **source** document — a template never reads its target, it produces it), `it.version`, `it.params` (the sidecar's declared `params[]`, resolved through core's `resolveRenderParams` against the fixture's own declared `params` — so previewing a fixture shows the state its GOLDEN was taken at, with no flag; `--param <key>=true` overrides on top of that to see any other state), `it.now` (frozen render timestamp — never `new Date()`), `it.holidays` (CFS holiday ISO dates `YYYY-MM-DD[]`, live snapshot — feeds the `it.dates.*` holiday helpers, which throw if omitted; absent in layouts), `it.logo`, `it.dateFns` (date-fns v4), `it.tz` (`@date-fns/tz`), `it.money` (`@cfs/core/utils/money`), `it.dates` (`@cfs/core/utils/dates`), `it.icons` (`@cfs/core/utils/icons`), `it.phone` (`@cfs/core/utils/phone`: a stored phone is E.164, so print every one through `it.phone.formatPhone`).
+**Always on:** `it.doc` (the **source** document — a template never reads its target, it produces it), `it.version`, `it.params` (the sidecar's declared `params[]`, resolved through core's `resolveRenderParams` against the fixture's own declared `params` — so previewing a fixture shows the state its GOLDEN was taken at, with no flag; `--param <key>=true` overrides on top of that to see any other state), `it.now` (frozen render timestamp — never `new Date()`), `it.holidays` (CFS holiday ISO dates `YYYY-MM-DD[]`, live snapshot — feeds the `it.dates.*` holiday helpers, which throw if omitted; absent in layouts), `it.logo`, `it.dateFns` (date-fns v4), `it.tz` (`@date-fns/tz`), `it.money` (`@cfs/core/utils/money`), `it.dates` (`@cfs/core/utils/dates`), `it.icons` (`@cfs/core/utils/icons`), `it.organizations` (`@cfs/core/utils/organizations`: print a customer's name with `composeOrgName(path)`), `it.trackingCategories` (a category uid → `{ name }` map), `it.phone` (`@cfs/core/utils/phone`: a stored phone is E.164, so print every one through `it.phone.formatPhone`).
 
 ⚠️ **`it.currency` is gone.** Phase 11 Phase E withdrew currency.js from the render context entirely, `money-lint.yml`'s budget is **zero**, and `quote.eta` has no remaining call sites — so any `it.currency` reference now fails CI *and* would throw at render. Use `it.money.formatCents(doc.total_cents)`.
 
@@ -415,7 +413,7 @@ An unknown name **throws** (listing near matches) rather than rendering nothing 
 
 Deep reference: the `cfs-money` skill → *"The ratchets"*.
 
-**Collection-dependent — `it.orders` is NOT guaranteed:** the `@cfs/core/utils` namespaces a template gets are the union of the always-on set (`it.dates`, `it.money`, `it.icons`) plus each of its `collection_source` + `collection_target` namespaces. 🔴 **The map is `TEMPLATE_COLLECTION_UTILS` (`core/src/schemas/template-context.ts`) — short enough to read whole, and the only correct copy. This file no longer restates it** (templates#255): the restatement here has been wrong twice, and it is wrong in the direction that tells an author the one namespace their family resolves to will throw. ⚠️ The map is `Partial`, so **a collection can resolve NO namespace at all** — a template *produces* its target rather than computing over it, and a source can lack one too. The quote template (orders → quotes) gets `it.orders` and NOT `it.invoices`; an invoices-source template gets the reverse. Resolved by `availableUtilNamespaces` (`@cfs/core/schemas`), which `api-cloudrun/src/lib/templates/eta.ts` (render), `api-cloudrun/src/services/templates/goldenDiff.ts` (golden gate) and `scripts/preview.ts` (this harness) all funnel through, so preview, gate and prod cannot diverge. Calling a namespace your collections don't resolve to throws at render — and fails the golden gate. Full semantics, data shapes, and authoring patterns: `cfs-template-authoring` skill.
+**Collection-dependent — `it.orders` is NOT guaranteed:** the `@cfs/core/utils` namespaces a template gets are the union of the always-on set (`it.dates`, `it.money`, `it.icons`, `it.organizations`, `it.phone`) plus each of its `collection_source` + `collection_target` namespaces. 🔴 **The map is `TEMPLATE_COLLECTION_UTILS` (`core/src/schemas/template-context.ts`) — short enough to read whole, and the only correct copy. This file no longer restates it** (templates#255): the restatement here has been wrong twice, and it is wrong in the direction that tells an author the one namespace their family resolves to will throw. ⚠️ The map is `Partial`, so **a collection can resolve NO namespace at all** — a template *produces* its target rather than computing over it, and a source can lack one too. The quote template (orders → quotes) gets `it.orders` and NOT `it.invoices`; an invoices-source template gets the reverse. Resolved by `availableUtilNamespaces` (`@cfs/core/schemas`), which `api-cloudrun/src/lib/templates/eta.ts` (render), `api-cloudrun/src/services/templates/goldenDiff.ts` (golden gate) and `scripts/preview.ts` (this harness) all funnel through, so preview, gate and prod cannot diverge. Calling a namespace your collections don't resolve to throws at render — and fails the golden gate. Full semantics, data shapes, and authoring patterns: `cfs-template-authoring` skill.
 
 ⚠️ **`it.fulfillments` is REAL, and the sentence above used to deny it.** It shipped in `@cfs/core@10.0.0-beta.272`; this paragraph listed `orders` and `invoices` only, and closed with *"calling a namespace your collections don't resolve to throws at render"* — so it told a future packing-list author that the one namespace their family resolves to would throw. Nothing in the repo would have contradicted it: no `fulfillments`-sourced family is registered, so no render exercises the mapping and no golden covers it. **A stale namespace list is a correctness bug, not a count** — check it against `TEMPLATE_COLLECTION_UTILS` (`core/src/schemas/template-context.ts`), which is the whole map. ⭐ **That citation said *"the whole map in nine lines"* until templates#255; it is 26 now.** A line count is a restatement of the file too, and this one had rotted inside the very sentence warning that a stale list is a correctness bug — which is the argument for citing the symbol and stopping there.
 
@@ -431,7 +429,7 @@ Deep reference: the `cfs-money` skill → *"The ratchets"*.
 - **A collection on the SOURCE list but not the TARGET list can be read and never written**, and vice versa — so **no template can read a packing list**, only write one.
 - ⚠️ **A collection can sit on BOTH lists, and *"`invoices` is the only one"* is no longer true** — `statements` is too, which core's own docblock flags as *"the first target that is neither a stored collection nor schema-less"*. That is why the invoice and statement families each have a source and target that coincide, and it is why **a both-lists check must not be written as an `invoices` special case.**
 
-🔴 **Adding a NEW member to ANY of the three enums is a DEPLOY-ORDERED change, and merging the PR is the wrong first step.** The publish webhook validates the merged sidecar against **prod's DEPLOYED `@cfs/core`**, not against this repo's pin and not against api-cloudrun's `main`. So the member has to be live *in a released api-cloudrun* before a sidecar naming it reaches `main`. Measured 2026-08-28 on #155: `movement-sessions`/`receipts` shipped in `beta.278`, api-cloudrun `main` was pinned to it, prod was still serving `beta.277` from `v0.190.0` — the merge webhook 500'd with `Invalid option: expected one of "orders"|"invoices"|"fulfillments"` and **the whole publish rolled back**, taking `quote` and `invoice` with it because the PR also touched `partials/shared/**`. ⚠️ **Check the RELEASE, not `main`** — `git show $(gh release view --json tagName -q .tagName -R chicago-film-supplies/api-cloudrun):deno.json`. And nothing self-heals it: the hourly reconcile sweep scans for `status:"draft"` versions, and a register-on-merge creates none, so it is invisible to the backstop. Recovery is `POST /admin/templates/rebuild` after the deploy.
+🔴 **Adding a NEW member to ANY of the three enums is a DEPLOY-ORDERED change, and merging the PR is the wrong first step.** The publish webhook validates the merged sidecar against **prod's DEPLOYED `@cfs/core`**, not against this repo's pin and not against api-cloudrun's `main`. So the member has to be live *in a released api-cloudrun* before a sidecar naming it reaches `main`. A sidecar naming a member prod lacks fails its family's publish with `Invalid option`. ⚠️ **A publish does not roll back whole.** Components publish first, then families, each in its own write. A failure stops that family and the ones after it; the ones before it stay published. The merge's own task (`/tasks/publish-template-merge`) runs the whole merge again until every family is done, up to 15 attempts. ⚠️ **Check the RELEASE, not `main`** — `git show $(gh release view --json tagName -q .tagName -R chicago-film-supplies/api-cloudrun):deno.json`. Once those attempts are spent nothing retries it: the hourly sweep starts from drafts, and a registration has none. Recovery is `POST /templates/rebuild` with the `git_path`, after the deploy.
 
 ⭐ **`templates-lint` now MECHANISES this rule — `scripts/lint-deployed-enums.ts`, run as its fourth guard.** It reads the enum out of the RUNNING service's `/openapi.json` and fails on a sidecar naming a member that deployment does not have, on all three axes rather than the two the incidents happened to hit. **The prose above was not enough and this is the evidence**: it was added in #157 and #199 broke one hour later, authored by a session that had it on screen. Run it yourself before merging a family PR — `deno task lint:deployed-enums` (add `--base=sandbox` for a dev PR; the default is prod).
 
@@ -465,7 +463,13 @@ Deep reference: the `cfs-money` skill → *"The ratchets"*.
 
 **A util namespace this harness cannot provide is a hard error, deliberately.** `UTIL_MODULES` in `scripts/preview.ts` must mirror the server's (`api-cloudrun/src/lib/templates/eta.ts`); if it doesn't, the resolver throws and names the fix. It used to skip silently, and that is how `money` came to be missing here while the server injected it — and `money` is in core's `ALWAYS_ON_UTIL_NAMESPACES`, so *every* template requests it. The result was that the first `it.money.*` call rendered correctly in production and died here with `Cannot read properties of undefined`, which reads as a template bug rather than a harness one. This repo has no test suite, so the throw is the guarantee (the server side is covered by `renderUtilNamespaces.test.ts`). **Do not re-add a silent skip.**
 
-## Goldens are LIVE on `main` (first blessed 2026-08-16) — and absent on `sandbox`
+## Goldens are kept per environment: `goldens/main/` for prod, `goldens/sandbox/` for dev
+
+Both trees are in the repo on every branch. A pull request is compared with the tree named after its
+**base** branch, read at the pull request's own head. So dev's goldens are `goldens/sandbox/`, and a
+bless writes the tree of the environment that runs it, onto the draft's branch. In the other tree a
+bless only adds a missing baseline, or updates one that was identical to the old one. One that differs
+is that environment's own decision and is not touched.
 
 **Some families have graduated on `main` and some have not, and the split moves — so this section
 names no count.** ⚠️ The line here used to read *"two of the three families… quote holds 14 PNGs and
@@ -477,12 +481,10 @@ deno task lint:fixtures     # graduated families, golden↔fixture parity, and w
 ls goldens/main/<git_path>/ # one family, by hand
 ```
 
-🔴 **`receipt` is the one worth stating, because it is a RULE rather than a count and it has held
-since the family shipped: it has neither a fixture nor a baseline.** It shipped as a family FIRST
-(templates#154) because `templates_capture_fixture` needs the family to EXIST before it can capture
-against it — so until its fixture PR lands, `visual-diff` reports `no-fixtures` for it: an
-informational **PASS that says nothing at all about how it renders**, on a document that is live in
-production.
+🔴 **A new family ships without a fixture or a baseline**, because `templates_capture_fixture` needs the
+family to EXIST before it can capture against it. Until its fixture lands, `visual-diff` reports
+`no-fixtures`: an informational **PASS that says nothing at all about how it renders**, on a document
+that may already be live.
 
 `quote` got there in five blessings — nine by `acaafcd` / #83,
 `replacement-only` by `ebbe2f2` / #104 (2026-08-21),
@@ -644,20 +646,11 @@ family — the state was reachable from the editor preview and `POST
 /templates/render` the whole time. `taxed-zero-priced-component-hidden` and
 `zero-priced-flat-tax-hidden` are what discharged it.
 
-⚠️ **`goldens/sandbox/` was blessed on 2026-09-06 — 24 baselines, byte-identical
-to `main`'s — so a dev PR now genuinely COMPARES. It is still not GATED.**
-`sandbox` carries no `required_status_checks` and `allow_force_pushes: true`, so
-a red `visual-diff` there blocks nothing. **The half that changed is the
-evidence, not the enforcement**: a dev run's verdict now means something, and
-acting on it is still a choice rather than a requirement.
-
-⭐ **The two facts were independent all along and it is worth keeping them
-apart** — templates#118 filed them as such, and only one of them is closed.
-Whether `sandbox` should carry the required check is an open DECISION, entangled
-with `resyncSandbox()`: that break-glass force-pushes `sandbox` to `main`, so
-adding protection without settling it either breaks the resync or leaves the
-protection trivially bypassable. Branch protection is not Terraformed here — it
-is a manual `gh api PUT` with no code artifact.
+⚠️ **A dev PR is compared with `goldens/sandbox/`, and a red result blocks nothing.** `sandbox`
+requires no check, by decision (templates#118). It advances by a push from `main`, `visual-diff` runs
+only on pull requests, and so a required check could never run on the commit being pushed. A dev
+verdict is evidence about the render. Acting on it is a choice. Branch protection is not Terraformed:
+it is a manual `gh api PUT` with no code artifact.
 
 ⚠️ **A sandbox baseline is byte-identical to its `main` twin BECAUSE the branch
 content is the same, not by construction.** `resyncSandbox` force-pushes
@@ -675,7 +668,8 @@ change is **expected** to fail the check.
 **The clearing path is one path, not two.** Review the per-fixture diffs in the
 manager, then **approve the renders**: that commits the new baseline PNGs onto
 the draft branch, `visual-diff` re-runs against them at the PR head, and the
-auto-merge release already armed lands it. There is no merge to press, and
+auto-merge release armed lands it. If nothing lands (auto-merge could not be armed),
+call merge. Otherwise there is no merge to press, and
 "approve the diff **or** re-bless" described two paths where there is one — they
 are the same act.
 
@@ -712,28 +706,11 @@ golden compares what was rendered; it is silent about a branch that never ran.
 Fixture *coverage* and golden *stability* are different problems, and blessing
 the baseline closed only the second one.
 
-⚠️ **And it is silent about a change SMALLER THAN 0.1% OF THE PAGE, which on a
-mostly-white document is a great deal more than it sounds.** `comparePng`'s
-`DEFAULT_THRESHOLD` is `0.001` (`api-cloudrun/src/lib/templates/golden.ts`), so a
-verdict of `match` means "fewer than one pixel in a thousand moved", not "nothing
-moved". Measured 2026-08-26 against `main` at `19d7887`: **four of the fourteen
-goldens were STALE** and every one of them still read `match` —
-`sale-taxed` (delta 0.000738) and `service-untaxed` (0.000690) carried a whole
-`In Store Return` leg — its heading, its two address lines and the duration cell
-— that #126 had deliberately stopped rendering (`hasCollection = hasRentals`, so
-a sale-only order has no collection leg); `taxed-zero-priced-component` (0.000191)
-the same band; `rental-discount-exempt` (0.000673) a column shift in the
-replacement-charges table. #126 re-blessed the two fixtures it added and left the
-other four behind, and nothing in a green run said so for a day. They are
-corrected in the same re-bless as templates#114.
-
-**The lesson is not "lower the threshold"** — it exists to absorb Chromium's
-sub-pixel antialiasing noise, measured at up to 0.00074 across this very set when
-re-rendering an UNCHANGED tree, which is the same order of magnitude as the four
-stale deltas above. Signal and noise genuinely overlap at this scale, so the
-threshold cannot separate them. **What distinguishes them is that a real change
-is CONTIGUOUS and antialiasing noise is scattered**, which a delta over the whole
-page throws away. templates#137.
+⚠️ **And `match` does not mean that nothing moved.** A fixture is a `diff` when more than 0.1% of the
+pixels differ, or when one connected area of more than 20 pixels does
+(`api-cloudrun/src/lib/templates/golden.ts`). The second test is there because a real change is
+contiguous and antialiasing noise is scattered. A faint colour change can still pass
+(api-cloudrun#1279), and a golden can go stale at a merge (templates#285).
 
 ⚠️ **Everything from here to the end of this section is about the QUOTE fixture
 set specifically** — the counts, the coverage table and the branches named as
