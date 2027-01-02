@@ -260,11 +260,20 @@ const durationText = (item) => {
           // side of the arrow already say.
           const legLabel = (u.getDestinationsLegend([dest]).start || "Delivery")
             .replace("In Store Pickup", "In Store");
+          // MIXED LEGS GET A RETURN LABEL. `legLabel` is read off the way OUT, so
+          // an order we deliver and the customer brings back said only Delivery,
+          // and nothing told them to return it. Named only when the two legs
+          // differ: when they match, the one label already covers both.
+          const mixedLegs = hasCollection && dest.customer_returning != null &&
+            Boolean(dest.customer_collecting) !== dest.customer_returning;
+          const returnLabel = mixedLegs ? u.getDestinationsLegend([dest]).end : "";
           // The collection side (arrow, place, contact, instructions) only when it
           // differs from the delivery side in ANY of the three, compared as
           // RENDERED text so the same address under a different key order still
-          // reads as one place. When all three match it would repeat the left.
+          // reads as one place. When all three match it would repeat the left,
+          // unless the legs are mixed: then the right side carries their label.
           const showReturn = hasCollection && (
+            mixedLegs ||
             placeText(dest.collection) !== placeText(dest.delivery) ||
             contactText(dest.collection) !== contactText(dest.delivery) ||
             instructionsText(dest.collection) !== instructionsText(dest.delivery)
@@ -284,6 +293,7 @@ const durationText = (item) => {
           const destKey = [
             placeText(dest.delivery), contactText(dest.delivery), instructionsText(dest.delivery),
             placeText(dest.collection), contactText(dest.collection), instructionsText(dest.collection),
+            legLabel, returnLabel,
           ].join("|");
           const sameAsPrev = destKey === prevDestKey;
           prevDestKey = destKey;
@@ -296,7 +306,7 @@ const durationText = (item) => {
               <div class="start"><% placeLines(dest.delivery).forEach((line, i) => { %><% if (i > 0) { %><br><% } %><%= line %><% }) %></div>
               <% if (showReturn) { %>
               <div class="arrow"><span class="inline-arrow"><%~ arrow() %></span></div>
-              <div class="end"><% placeLines(dest.collection).forEach((line, i) => { %><% if (i > 0) { %><br><% } %><%= line %><% }) %></div>
+              <div class="end"><% if (returnLabel) { %><strong><%= returnLabel %>:</strong> <% } %><% placeLines(dest.collection).forEach((line, i) => { %><% if (i > 0) { %><br><% } %><%= line %><% }) %></div>
               <% } %>
               <% if (hasContactLine) { %>
               <div class="label"></div>
