@@ -50,7 +50,8 @@ the **`.css`** styles. The body renders through the API's Eta context:
 - `it.holidays` — CFS holiday ISO dates (`YYYY-MM-DD[]`, live snapshot); pass to
   the holiday-aware `it.dates.*` helpers (they throw if omitted). Not available in
   the layout.
-- `it.dateFns`, `it.tz`, `it.logo`, `it.dates.*`, `it.money.*`, `it.icons.*` — always available.
+- `it.dateFns`, `it.tz`, `it.logo`, `it.dates.*`, `it.money.*`, `it.icons.*`,
+  `it.organizations.*`, `it.phone.*` — always available.
   (`it.currency` was withdrawn in Phase 11 Phase E — use `it.money.formatCents`.)
 - `it.orders.*` / `it.invoices.*` — **collection-dependent**, NOT guaranteed. The
   `@cfs/core/utils` namespaces a template gets are the union of its
@@ -69,7 +70,7 @@ preview reflects your saved draft (not the published version).
 
 ```
 New branch ──▶ a draft PR opens automatically (golden check runs continuously)
-   │  edit ──▶ Save (Firestore) ──▶ Commit (push to the branch)
+   │  edit ──▶ Save (staging branch + Firestore) ──▶ Commit (push to the branch)
    ▼
 Release ──▶ marks the review ready + arms auto-merge-when-green
    │
@@ -83,7 +84,7 @@ Release ──▶ marks the review ready + arms auto-merge-when-green
 merge affordance was rebuilt.** The approval act is **approving the renders**
 (blessing): that writes the new baselines onto the draft branch, the visual
 check re-runs against them, and the already-armed auto-merge lands it. Nobody
-presses merge on the happy path.
+presses merge on the happy path. If auto-merge could not be armed, call merge.
 
 - **Merge is the publish authority.** Squash-merging the PR fires the GitHub
   webhook → the API publishes the new version and advances `uid_active`. GitHub
@@ -111,8 +112,8 @@ in the editor. The field-map is a best-effort head-start — loop-aliased refs
 
 ## Operations
 
-- **Permissions:** routes require `templates.{read,search,create,propose,release,merge,archive}`. After adding a permission to the catalog, **re-run `seed-rbac.ts --write` on each env** — the route/catalog can pass tests while the Firestore `roles/*` docs are stale (this caused a `templates.propose` 403 in QA).
-- **Golden gate:** `visual-diff` is a **required** status check on `main` (prod). ⚠️ **It is NOT required on `sandbox`** — so a dev PR's `visual-diff` now genuinely COMPARES (the sandbox tree was blessed 2026-09-06: 24 baselines, byte-identical to `main`'s), but a red one still blocks nothing. **A green dev run is now evidence about the RENDER and still says nothing about the GATE.** Whether `sandbox` should carry the required check is an open decision, and it is entangled with `resyncSandbox()`, the break-glass that force-pushes `sandbox` to `main` — adding protection without settling that either breaks the resync or leaves the protection trivially bypassable (templates#118). `enforce_admins=false` is set on `main`, but the App does not squash past a failing check — the check is cleared by approving the renders, which makes it pass.
+- **Permissions:** routes require `templates.{read,search,create,propose,release,blessGolden,merge,archive}`. After adding a permission to the catalog, **re-run `seed-rbac.ts --write` on each env** — the route/catalog can pass tests while the Firestore `roles/*` docs are stale (this caused a `templates.propose` 403 in QA).
+- **Golden gate:** `visual-diff` is a **required** status check on `main` (prod). **`sandbox` (dev) requires no check, by decision** (templates#118): it advances by a push from `main`, and `visual-diff` runs only on pull requests. A dev PR is still compared, with `goldens/sandbox/`, so its verdict is evidence about the render, but a red one blocks nothing. `enforce_admins=false` is set on `main`, but the App does not squash past a failing check — the check is cleared by approving the renders, which makes it pass.
 - **One run per ref:** `visual-diff` sets `cancel-in-progress`, so the newest run is the only verdict. A cancelled run leaves a non-success conclusion on the superseded sha; that is safe, because protection evaluates the head sha.
 - **Branches per env:** the API publishes from `main` (prod) and `sandbox` (dev) — the in-app base-ref gate decides which env a merge publishes to.
 - **Cross-repo bumps:** changing `@cfs/core` → publish its `beta` (semantic-release), then bump the pins in `api-cloudrun` + `manager` (+ this preview harness) in lockstep. ⚠️ This repo's `deno.json` pins **exact** versions, not a caret range, so `deno outdated --update` is not the mechanism and a floated range will not pick the bump up — edit **every** `jsr:@cfs/core@<version>/` specifier and re-run `deno install`. ⚠️ **Bump by pattern, never by a remembered count** — this line said "five" while `deno.json` held seven, and a bump that moves all-but-one leaves a subpath stranded on the old version while still looking complete. A `sed` over the old version string cannot miss one.
