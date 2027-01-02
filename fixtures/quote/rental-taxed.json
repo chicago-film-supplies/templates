@@ -8,17 +8,17 @@
       {
         "uid": "gql6Tjro2tSVrgP5NKOH",
         "name": "Meridian Media Group",
-        "derived": false
+        "level": "organization"
       },
       {
         "uid": "TXQfo7P2LXDFzesvdhbS",
         "name": "Copperline Studios LLC",
-        "derived": false
+        "level": "project"
       },
       {
         "uid": "5spRplcKLjcyqfryluqA",
         "name": "Blue Chair Films LLC",
-        "derived": false
+        "level": "department"
       }
     ],
     "crms_id": 540,

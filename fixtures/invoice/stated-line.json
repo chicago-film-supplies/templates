@@ -26,17 +26,12 @@
       {
         "uid": "nIXDO6oiSMF9SDJBxxvL",
         "name": "Redbird Productions LLC",
-        "derived": false
-      },
-      {
-        "uid": "HjfHNUg88VH3rGtwdR0P",
-        "name": "Foxglove Films LLC",
-        "derived": true
+        "level": "organization"
       },
       {
         "uid": "WzIFDsAPL5jPC0jDoWoM",
         "name": "Blue Chair Films LLC",
-        "derived": false
+        "level": "department"
       }
     ],
     "crms_id": 277,

@@ -26,17 +26,12 @@
       {
         "uid": "PRqxpQMdcfhdEIabdw7C",
         "name": "Amberline Studios Inc",
-        "derived": false
-      },
-      {
-        "uid": "bJ9uakUaNOBLJNIEHnuX",
-        "name": "Foxglove Films LLC",
-        "derived": true
+        "level": "organization"
       },
       {
         "uid": "YWRsfgi3ARPpivx4eLh7",
         "name": "Silverline Media Group",
-        "derived": false
+        "level": "department"
       }
     ],
     "crms_id": 271,

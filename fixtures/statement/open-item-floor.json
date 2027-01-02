@@ -14,17 +14,12 @@
     {
       "uid": "PRqxpQMdcfhdEIabdw7C",
       "name": "Harborlight Studios Inc",
-      "derived": false
-    },
-    {
-      "uid": "bJ9uakUaNOBLJNIEHnuX",
-      "name": "Dovetail Films LLC",
-      "derived": true
+      "level": "organization"
     },
     {
       "uid": "YWRsfgi3ARPpivx4eLh7",
       "name": "Umberfield Studios Group",
-      "derived": false
+      "level": "department"
     }
   ],
   "billing_address": {
@@ -56,17 +51,12 @@
         {
           "uid": "PRqxpQMdcfhdEIabdw7C",
           "name": "Harborlight Studios Inc",
-          "derived": false
-        },
-        {
-          "uid": "bJ9uakUaNOBLJNIEHnuX",
-          "name": "Dovetail Films LLC",
-          "derived": true
+          "level": "organization"
         },
         {
           "uid": "YWRsfgi3ARPpivx4eLh7",
           "name": "Umberfield Studios Group",
-          "derived": false
+          "level": "department"
         }
       ]
     },
@@ -85,17 +75,12 @@
         {
           "uid": "PRqxpQMdcfhdEIabdw7C",
           "name": "Harborlight Studios Inc",
-          "derived": false
-        },
-        {
-          "uid": "bJ9uakUaNOBLJNIEHnuX",
-          "name": "Dovetail Films LLC",
-          "derived": true
+          "level": "organization"
         },
         {
           "uid": "YWRsfgi3ARPpivx4eLh7",
           "name": "Umberfield Studios Group",
-          "derived": false
+          "level": "department"
         }
       ]
     }

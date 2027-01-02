@@ -21,7 +21,7 @@
           {
             "uid": "kmyrrrizBnD4J2ADzThK",
             "name": "Lanternhouse Films LLC",
-            "derived": false
+            "level": "organization"
           }
         ]
       },
@@ -700,7 +700,7 @@
         {
           "uid": "kmyrrrizBnD4J2ADzThK",
           "name": "Lanternhouse Films LLC",
-          "derived": false
+          "level": "organization"
         }
       ]
     }
