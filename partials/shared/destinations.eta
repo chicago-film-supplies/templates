@@ -81,9 +81,10 @@ const { u, destinations, addressColumnCount, hasCollection, deliverySpan, return
     // Σ days would print a total that disagrees with the price.
     const windows = d.charge_windows || [];
     const hasChargeWindow = windows.length > 0;
-    // A 0-day window is valid (it still bills the one-week minimum), and
-    // `formatChargeDays` throws on 0, so every window count goes through this.
-    const chargePeriod = (n) => n > 0 ? it.dates.formatChargeDays(n).periodLabel : "0 days";
+    // Days are business days, so a hire inside one weekend has 0 of them. It prints
+    // as "1 day": "0 days" reads as a mistake to a customer (owner, 2027-01-02), and
+    // `formatChargeDays` throws on 0. The price does not read this label.
+    const chargePeriod = (n) => it.dates.formatChargeDays(Math.max(n, 1)).periodLabel;
     // A window’s business days. Windows store no `days` (core
     // purchases-as-documents 5b), so they are counted here the way the manager
     // counts them (`chargeWindowBusinessDays`, against `it.holidays`). The total

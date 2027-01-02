@@ -229,8 +229,8 @@ const durationText = (item) => {
           const windows = d.charge_windows || [];
           const showCharged = hasCollection && windows.length > 0 &&
             !u.isSameAsDeliveryDates(d);
-          // A 0-day window is valid, and `formatChargeDays` throws on 0.
-          const chargePeriod = (n) => n > 0 ? it.dates.formatChargeDays(n).periodLabel : "0 days";
+          // A hire inside one weekend has 0 business days and prints as "1 day", as in `destinations.eta`.
+          const chargePeriod = (n) => it.dates.formatChargeDays(Math.max(n, 1)).periodLabel;
           // A window’s business days, counted from its dates the way the
           // manager counts them: windows store no `days` (core 5b).
           const windowDays = (w) => it.dates.chargeWindowBusinessDays([w], it.holidays)[0];
