@@ -21,7 +21,7 @@
           {
             "uid": "Omyms3GkmyIreWjSuh2K",
             "name": "Goldenrod Media Inc",
-            "derived": false
+            "level": "organization"
           }
         ]
       },
@@ -1234,7 +1234,7 @@
         {
           "uid": "Omyms3GkmyIreWjSuh2K",
           "name": "Goldenrod Media Inc",
-          "derived": false
+          "level": "organization"
         }
       ]
     }

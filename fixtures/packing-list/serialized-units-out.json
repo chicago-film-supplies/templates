@@ -21,12 +21,12 @@
           {
             "uid": "08xkr7C2tN8bYC74nzOh",
             "name": "Umberfield Studios Group",
-            "derived": false
+            "level": "organization"
           },
           {
             "uid": "Ss5h6xswGHK6UUUujBlF",
             "name": "Nightjar Productions LLC",
-            "derived": false
+            "level": "project"
           }
         ]
       },
@@ -651,12 +651,12 @@
         {
           "uid": "08xkr7C2tN8bYC74nzOh",
           "name": "Umberfield Studios Group",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "Ss5h6xswGHK6UUUujBlF",
           "name": "Nightjar Productions LLC",
-          "derived": false
+          "level": "project"
         }
       ]
     }

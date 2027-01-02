@@ -26,17 +26,12 @@
       {
         "uid": "5LDGUhVHsvXOqgsFzhke",
         "name": "Kingfisher Media Group",
-        "derived": false
-      },
-      {
-        "uid": "YAr60IGEU0RGCaWxz7hR",
-        "name": "Yarrowfield Films Group",
-        "derived": true
+        "level": "organization"
       },
       {
         "uid": "nWlYCEzuc1we7xqF7aYZ",
         "name": "Quarrylight Films LLC",
-        "derived": false
+        "level": "department"
       }
     ],
     "crms_id": 253,

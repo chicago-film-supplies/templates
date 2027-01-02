@@ -10,7 +10,7 @@
       {
         "uid": "HarborlightStudios01",
         "name": "Harborlight Studios Inc",
-        "derived": false
+        "level": "organization"
       }
     ],
     "crms_id": null,

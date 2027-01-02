@@ -21,17 +21,17 @@
           {
             "uid": "Omyms3GkmyIreWjSuh2K",
             "name": "Goldenrod Media Inc",
-            "derived": false
+            "level": "organization"
           },
           {
             "uid": "YZWULbS5GVOh07Bt7aCo",
             "name": "Ninth Street Media Group",
-            "derived": false
+            "level": "project"
           },
           {
             "uid": "FLCJtZVmE9llTGLb4sfE",
             "name": "Lanternhouse Films LLC",
-            "derived": false
+            "level": "department"
           }
         ]
       },
@@ -1207,17 +1207,17 @@
         {
           "uid": "Omyms3GkmyIreWjSuh2K",
           "name": "Goldenrod Media Inc",
-          "derived": false
+          "level": "organization"
         },
         {
           "uid": "YZWULbS5GVOh07Bt7aCo",
           "name": "Ninth Street Media Group",
-          "derived": false
+          "level": "project"
         },
         {
           "uid": "FLCJtZVmE9llTGLb4sfE",
           "name": "Lanternhouse Films LLC",
-          "derived": false
+          "level": "department"
         }
       ]
     }
