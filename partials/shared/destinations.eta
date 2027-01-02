@@ -160,7 +160,7 @@ const { u, destinations, addressColumnCount, hasCollection, deliverySpan, return
     </td>
     <td>
       <% if (d.days_active != null) { %>
-      <%= it.dates.formatChargeDays(d.days_active).periodLabel %>
+      <%= chargePeriod(d.days_active) %>
       <% } %>
     </td>
     <% } %>

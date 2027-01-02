@@ -315,7 +315,7 @@ const durationText = (item) => {
                 <% if (hasCollection) { %>
                 <% if (d.delivery_start && d.collection_start) { %><span class="inline-arrow"><%~ arrow() %></span><% } %>
                 <% if (d.collection_start) { %><%= stamp(d.collection_start) %><% } %>
-                <% if (d.days_active != null) { %><span class="inline-clock"><%~ clock() %></span><span class="destination-days"><%= it.dates.formatChargeDays(d.days_active).periodLabel %></span><% } %>
+                <% if (d.days_active != null) { %><span class="inline-clock"><%~ clock() %></span><span class="destination-days"><%= chargePeriod(d.days_active) %></span><% } %>
                 <% } %>
               </div>
               <% if (showCharged) { %>
